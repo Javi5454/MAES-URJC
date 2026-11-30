@@ -1,0 +1,63 @@
+% Mapa conceptual definitivo de la situación de aprendizaje, elaborado en CmapTools.
+% El PDF se exporta desde CmapTools y se guarda en la carpeta del mapa de la asignatura.
+% Las páginas del mapa son apaisadas de verdad (no giradas), para que la cabecera con el logo
+% y su línea queden en horizontal como en el resto del documento.
+\newcommand{\mapaSA}{../Mapa conceptual/Gomez_Javier_MapaSA_masterprof_2026_2027.pdf}
+
+\makeatletter
+\newcommand{\paginaSA}[4]{% ancho y alto del papel, ancho y alto del texto
+  \global\pdfpagewidth=#1 \global\pdfpageheight=#2
+  \global\paperwidth=#1 \global\paperheight=#2
+  \global\textwidth=#3 \global\hsize=#3 \global\linewidth=#3 \global\columnwidth=#3
+  \global\textheight=#4 \global\vsize=#4 \global\@colht=#4 \global\@colroom=#4
+  \global\headwidth=#3}
+\makeatother
+
+\clearpage
+\paginaSA{297mm}{210mm}{257mm}{168.5mm}
+
+\section{Mapa conceptual de la situación de aprendizaje}\label{sec:mapaconceptual}
+
+El mapa responde a la pregunta de enfoque \emph{¿cómo se articula mi situación de aprendizaje para que el alumnado aprenda de forma competencial?} Se lee de arriba abajo, del concepto general a su concreción en esta situación de aprendizaje. Los enlaces discontinuos son enlaces cruzados entre ramas, y la leyenda recoge los colores y las siglas. Primero aparece el mapa entero y después, ampliadas, sus tres partes.
+
+\vfill
+\begin{center}
+  \includegraphics[width=\linewidth]{\mapaSA}
+
+  \vspace{8pt}
+  \small Mapa completo, elaborado con CmapTools.
+\end{center}
+\vfill
+
+\clearpage
+\vspace*{\fill}
+\begin{center}
+  \includegraphics[trim=0 0 2752 0, clip, width=\linewidth, height=14.8cm, keepaspectratio]{\mapaSA}
+
+  \vspace{6pt}
+  \small Primera parte del mapa (izquierda).
+\end{center}
+\vspace*{\fill}
+
+\clearpage
+\vspace*{\fill}
+\begin{center}
+  \includegraphics[trim=1346 0 1346 0, clip, width=\linewidth, height=14.8cm, keepaspectratio]{\mapaSA}
+
+  \vspace{6pt}
+  \small Segunda parte del mapa (centro).
+\end{center}
+\vspace*{\fill}
+
+\clearpage
+\vspace*{\fill}
+\begin{center}
+  \includegraphics[trim=2752 0 0 0, clip, width=\linewidth, height=14.8cm, keepaspectratio]{\mapaSA}
+
+  \vspace{6pt}
+  \small Tercera parte del mapa (derecha).
+\end{center}
+\vspace*{\fill}
+
+\clearpage
+\paginaSA{210mm}{297mm}{170mm}{255.5mm}
