@@ -35,8 +35,8 @@ Al ser una propuesta que todavía no se aplica, la hipótesis funciona como en e
 - **Objetivos específicos:**
   - **OE1:** revisar la investigación sobre GeoGebra y la geometría dinámica en Secundaria y Bachillerato.
   - **OE2:** identificar las dificultades descritas en el aprendizaje de la trigonometría y los vectores.
-  - **OE3:** derivar criterios de diseño de tareas con GeoGebra desde el enfoque instrumental.
-  - **OE4:** concretar esos criterios en el reto *¿dónde caben más paneles solares en nuestro instituto?* y en su evaluación.
+  - **OE3:** formular criterios de diseño de tareas con GeoGebra a partir del enfoque instrumental.
+  - **OE4:** aplicar esos criterios al reto *¿dónde caben más paneles solares en nuestro instituto?* y a su evaluación.
 - **Hipótesis de trabajo** (relación causa-efecto): si las tareas con GeoGebra se diseñan con criterios del enfoque instrumental, el alumnado conectará mejor vectores, trigonometría y rectas, y justificará mejor sus procedimientos que con una enseñanza separada por bloques.
   - Variable independiente: el diseño de las tareas.
   - Variables dependientes: la conexión entre contenidos y la calidad de la justificación.

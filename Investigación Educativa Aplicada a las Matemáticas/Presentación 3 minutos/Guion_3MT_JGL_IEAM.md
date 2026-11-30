@@ -26,8 +26,8 @@ El **objetivo general** es diseñar una propuesta de actividades para Matemátic
 Tengo cuatro **objetivos específicos**, de OE1 a OE4:
 1. Revisar la investigación sobre GeoGebra.
 2. Identificar las dificultades en trigonometría y vectores.
-3. Derivar criterios de diseño de tareas.
-4. Aplicarlos al reto de los paneles solares.
+3. Formular criterios de diseño de tareas.
+4. Aplicar esos criterios al reto de los paneles solares.
 
 Mi **hipótesis de trabajo** es que, con tareas diseñadas así, el alumnado conectará mejor los contenidos y justificará mejor sus procedimientos.
 
