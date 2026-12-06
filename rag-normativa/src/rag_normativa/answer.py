@@ -1,4 +1,4 @@
-"""Generación con modelos de Ollama y validación de las citas."""
+"""Generación con modelos de oMLX y validación de las citas."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from dataclasses import dataclass
 
 import requests
 
-from .config import DEFAULT_CHAT_MODEL, OLLAMA_URL
+from .config import DEFAULT_CHAT_MODEL, OMLX_URL, omlx_headers
 from .retrieve import Hit
 
 NO_ENCONTRADO = "No lo encuentro en estas normas."
@@ -69,7 +69,7 @@ def validate_answer(raw: str, hits: list[Hit]) -> Answer:
 
 
 def _chat(payload: dict) -> requests.Response:
-    return requests.post(f"{OLLAMA_URL}/api/chat", json=payload, timeout=900)
+    return requests.post(f"{OMLX_URL}/v1/chat/completions", json=payload, headers=omlx_headers(), timeout=900)
 
 
 def generate(question: str, hits: list[Hit], model: str = DEFAULT_CHAT_MODEL) -> Answer:
@@ -78,16 +78,17 @@ def generate(question: str, hits: list[Hit], model: str = DEFAULT_CHAT_MODEL) ->
     payload = {
         "model": model,
         "stream": False,
-        "think": False,
-        "options": {"temperature": 0.1, "num_ctx": 16384},
+        "temperature": 0.1,
+        "max_tokens": 4096,
+        "chat_template_kwargs": {"enable_thinking": False},
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": f"Fragmentos:\n\n{build_context(hits)}\n\nPregunta: {question}"},
         ],
     }
     response = _chat(payload)
-    if response.status_code == 400:  # Algunos modelos no admiten la opción "think".
-        payload.pop("think")
+    if response.status_code == 400:  # Algunos modelos no admiten desactivar el razonamiento.
+        payload.pop("chat_template_kwargs")
         response = _chat(payload)
     response.raise_for_status()
-    return validate_answer(response.json()["message"]["content"], hits)
+    return validate_answer(response.json()["choices"][0]["message"]["content"] or "", hits)

@@ -80,7 +80,7 @@ def main() -> int:
     _filters(search)
     search.set_defaults(func=cmd_search)
 
-    ask = sub.add_parser("ask", help="Responde con citas usando un modelo de Ollama")
+    ask = sub.add_parser("ask", help="Responde con citas usando un modelo de oMLX")
     _filters(ask)
     ask.add_argument("--model", default=DEFAULT_CHAT_MODEL)
     ask.set_defaults(func=cmd_ask)
@@ -96,9 +96,12 @@ def main() -> int:
     except IndexNotBuilt as error:
         print(error, file=sys.stderr)
     except requests.ConnectionError:
-        print("No puedo conectar con Ollama. ¿Está en marcha?", file=sys.stderr)
+        print("No puedo conectar con oMLX. ¿Está en marcha? (omlx start)", file=sys.stderr)
     except requests.HTTPError as error:
-        print(f"Error de Ollama: {error}. ¿Has descargado el modelo?", file=sys.stderr)
+        if error.response is not None and error.response.status_code == 401:
+            print("oMLX rechaza la API key. Define OMLX_API_KEY o revisa ~/.omlx/settings.json.", file=sys.stderr)
+        else:
+            print(f"Error de oMLX: {error}. ¿Has descargado el modelo?", file=sys.stderr)
     return 2
 
 

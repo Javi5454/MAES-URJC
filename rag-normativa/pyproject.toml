@@ -1,7 +1,7 @@
 [project]
 name = "rag-normativa"
 version = "0.1.0"
-description = "RAG local con citas sobre normativa educativa, para Claude (MCP) y modelos de Ollama (CLI)"
+description = "RAG local con citas sobre normativa educativa, para Claude (MCP) y modelos locales de oMLX (CLI)"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 dependencies = [

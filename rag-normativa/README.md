@@ -3,7 +3,7 @@
 Consulta con citas la LOMLOE y los decretos 64/2022 (Bachillerato) y 65/2022 (ESO) de la Comunidad de Madrid. Funciona en local y sirve para dos tipos de modelo:
 
 - **Claude** (Code o Desktop), mediante un servidor MCP. No necesita API key.
-- **Cualquier modelo de Ollama**, mediante una CLI.
+- **Cualquier modelo local servido por [oMLX](https://github.com/jundot/omlx)**, mediante una CLI.
 - **OpenCode con un modelo local**, también mediante MCP y sin enviar datos fuera de tu ordenador.
 
 Más información:
@@ -16,7 +16,7 @@ Más información:
 
 ## Requisitos
 
-- macOS o Linux, con [uv](https://docs.astral.sh/uv/) y [Ollama](https://ollama.com/) en marcha.
+- macOS con Apple Silicon, con [uv](https://docs.astral.sh/uv/) y oMLX en marcha (`omlx start`, puerto 8000).
 - Los tres PDF en la raíz del repositorio. Están ignorados por git, así que hay que tenerlos en local:
   - `BOE-A-2020-17264.pdf`
   - `Decreto-64-2022-Curriculum-de-Bachillerato_Madrid.pdf`
@@ -30,9 +30,7 @@ Desde la carpeta `rag-normativa/`:
 uv sync --extra dev
 ```
 
-```bash
-ollama pull bge-m3
-```
+Descarga en oMLX el modelo de embeddings `mlx-community/bge-m3-mlx-fp16` (desde su panel de modelos) y un modelo de chat, por ejemplo `Qwen3.6-35B-A3B-4bit`. La API key de oMLX se lee de `~/.omlx/settings.json`; puedes sobrescribirla con `OMLX_API_KEY`.
 
 ```bash
 uv run rag-normativa index
@@ -54,10 +52,10 @@ Preguntar a un modelo local:
 uv run rag-normativa ask "¿Cuándo promociona de curso un alumno de ESO?" --norma decreto-65-eso
 ```
 
-Usar otro modelo de Ollama:
+Usar otro modelo de oMLX (el nombre es el `id` que devuelve `/v1/models`):
 
 ```bash
-uv run rag-normativa ask "¿Qué es el Plan de Contingencia?" --model llama3.2
+uv run rag-normativa ask "¿Qué es el Plan de Contingencia?" --model gemma-4-26B-A4B-it-heretic-4bit
 ```
 
 Filtros disponibles: `--norma` (`lomloe`, `decreto-64-bach`, `decreto-65-eso`), `--materia`, `--curso` y `-k`. Si la pregunta menciona un curso («2º de ESO», «segundo de Bachillerato»), la búsqueda lo favorece automáticamente sin excluir el resto. Usa `--curso` cuando quieras limitar los resultados **solo** a ese curso.
@@ -87,24 +85,24 @@ Añade esto en *Settings → Developer → Edit Config*, con la ruta real del re
 
 ## Uso desde OpenCode con un modelo local
 
-[OpenCode](https://opencode.ai/docs/) es un asistente de programación para la terminal. Puede usar este RAG a través de MCP y trabajar con un modelo de Ollama, de modo que **las normas y la conversación se quedan en tu ordenador**. El archivo `opencode.json` de la raíz del repositorio ya registra el servidor.
+[OpenCode](https://opencode.ai/docs/) es un asistente de programación para la terminal. Puede usar este RAG a través de MCP y trabajar con un modelo servido por oMLX, de modo que **las normas y la conversación se quedan en tu ordenador**. El archivo `opencode.json` de la raíz del repositorio ya registra el servidor.
 
-Requisitos: haber construido el índice, tener Ollama en marcha y usar un modelo con la capacidad `tools`. Compruébalo con:
+Requisitos: haber construido el índice, tener oMLX en marcha y usar un modelo con capacidad de llamar a herramientas (los Qwen3.6 la tienen). Para configurar OpenCode contra oMLX:
 
 ```bash
-ollama show qwen3.5:35b-a3b
+omlx launch opencode --model Qwen3.6-35B-A3B-4bit
 ```
 
 Abre OpenCode **desde la raíz del repositorio**, porque la ruta del servidor es relativa a esa carpeta:
 
 ```bash
-opencode -m ollama/qwen3.5:35b-a3b
+opencode
 ```
 
 O lanza una sola pregunta:
 
 ```bash
-opencode run -m ollama/qwen3.5:35b-a3b "Usa buscar_normativa y responde citando el campo cita: ¿cuándo promociona un alumno de ESO en Madrid?"
+opencode run "Usa buscar_normativa y responde citando el campo cita: ¿cuándo promociona un alumno de ESO en Madrid?"
 ```
 
 Aprueba la herramienta cuando OpenCode lo pida. Evita `--auto` en este repositorio: aprobaría también otras acciones del modelo, como editar archivos o ejecutar comandos.
@@ -115,7 +113,7 @@ Probado con OpenCode 2.2.5 y `qwen3.5:35b-a3b`. Ten en cuenta:
 - **No hay validación automática de citas.** Esa comprobación solo existe en `rag-normativa ask`. Con OpenCode, revisa tú las citas; `leer_pagina` te ayuda a verificarlas.
 - **Una cita real no garantiza una respuesta correcta.** En la prueba, el modelo citó bien el artículo 23 del decreto de ESO, pero presentó «superar todas las materias» como requisito, cuando el decreto dice que quienes las superan titulan «en todo caso» y deja la decisión al equipo docente en otros supuestos.
 - **`opencode mcp list` puede indicar «No MCP servers configured»** aunque el servidor funcione: ocurrió en la versión probada. Para comprobarlo, usa `/mcps` dentro de OpenCode o haz una consulta de prueba.
-- **Si el modelo olvida instrucciones o corta los resultados**, puede faltarle contexto. Reinicia Ollama con una ventana mayor, por ejemplo `OLLAMA_CONTEXT_LENGTH=16384 ollama serve`, o reduce `k`.
+- **Si el modelo olvida instrucciones o corta los resultados**, puede faltarle contexto. Sube la ventana de contexto en los ajustes de oMLX o reduce `k`.
 
 ## Herramientas MCP
 
@@ -141,9 +139,10 @@ Abre una sesión nueva desde la raíz del repositorio para que se apliquen. Aun 
 
 | Variable | Valor por defecto |
 |---|---|
-| `OLLAMA_URL` | `http://localhost:11434` |
-| `RAG_EMBEDDING_MODEL` | `bge-m3` |
-| `RAG_CHAT_MODEL` | `qwen3.5:35b-a3b` |
+| `OMLX_URL` | `http://localhost:8000` |
+| `OMLX_API_KEY` | La de `~/.omlx/settings.json` |
+| `RAG_EMBEDDING_MODEL` | `bge-m3-mlx-fp16` |
+| `RAG_CHAT_MODEL` | `Qwen3.6-35B-A3B-4bit` |
 
 ## Comprobaciones
 
@@ -152,7 +151,7 @@ uv run pytest
 ```
 
 ```bash
-uv run rag-normativa evaluate --model qwen3.5:35b-a3b
+uv run rag-normativa evaluate --model Qwen3.6-35B-A3B-4bit
 ```
 
 ## Problemas frecuentes
@@ -160,7 +159,8 @@ uv run rag-normativa evaluate --model qwen3.5:35b-a3b
 | Síntoma | Solución |
 |---|---|
 | «No hay índice» | Ejecuta `uv run rag-normativa index` |
-| «No puedo conectar con Ollama» | Abre Ollama o ejecuta `ollama serve` |
-| «¿Has descargado el modelo?» | Ejecuta `ollama pull <modelo>` |
+| «No puedo conectar con oMLX» | Abre oMLX o ejecuta `omlx start` |
+| «oMLX rechaza la API key» | Define `OMLX_API_KEY` o revisa `~/.omlx/settings.json` |
+| «¿Has descargado el modelo?» | Descárgalo en oMLX y comprueba su nombre en `/v1/models` |
 | El servidor no aparece en Claude | Reinicia el cliente y comprueba la ruta de `uv` |
 | OpenCode no encuentra las herramientas | Ábrelo desde la raíz del repositorio y revisa `/mcps` |
