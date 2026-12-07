@@ -1,0 +1,820 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Datos del documento ----------
+\newcommand{\titulo}{¿A 30 o a 50? Una situación de modelización para enseñar funciones en 4.º de ESO}
+% Título corto para el encabezado de las páginas
+\newcommand{\tituloCorto}{Funciones y modelización}
+\newcommand{\asignatura}{Didáctica de las Matemáticas}
+\newcommand{\autor}{Javier Gómez López}
+% Texto explicativo de la tarea (déjalo vacío para que no aparezca)
+\newcommand{\enunciado}{%
+\textbf{Actividad de diseño: modelización matemática y funciones.}
+¿Qué características debe tener una situación para que enseñe funciones mediante
+modelización y no se limite a utilizar una función ya construida?
+
+Diseñar una situación de aprendizaje para un curso concreto de ESO (en nuestro caso,
+\textbf{4.º de ESO}) en la que el alumnado necesite construir, interpretar y utilizar una
+función para responder a una pregunta significativa. La guía de diseño tiene cinco puntos:
+\begin{enumerate}[nosep]
+  \item Situación y pregunta generadora.
+  \item Variables y covariación.
+  \item Ciclo de modelización.
+  \item Representaciones.
+  \item Anticipación didáctica.
+\end{enumerate}
+\textbf{Producto final:} ficha de la situación, guía docente y evaluación basada en procesos,
+además de un documento con las consultas a herramientas de IA y otros recursos.%
+}
+\newcommand{\master}{MÁSTER UNIVERSITARIO EN FORMACIÓN DEL PROFESORADO-ESPECIALIDAD EN MATEMÁTICAS -- Universidad Rey Juan Carlos}
+
+% ---------- Paquetes ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{etoolbox}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{array}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}, group-minimum-digits=4}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{csquotes}
+\usepackage[backend=bibtex,style=authoryear,maxcitenames=2,uniquename=false,uniquelist=false]{biblatex}
+\addbibresource{bibliografia.bib}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Estilo ----------
+\definecolor{acento}{RGB}{176,0,32}   % rojo URJC
+\definecolor{gris}{RGB}{90,90,90}
+\definecolor{azul}{RGB}{31,95,160}
+\definecolor{verde}{RGB}{40,130,70}
+
+\titleformat{\section}{\Large\bfseries\color{acento}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{gris}}{\thesubsection.}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gris}\asignatura}
+\fancyhead[R]{\small\color{gris}\tituloCorto}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrule}{{\color{acento}\hrule height 0.6pt}}
+
+% Cajas propias del documento
+\newtcolorbox{idea}[1][]{enhanced, breakable, colback=gris!6, colframe=gris!60,
+  boxrule=0pt, leftrule=3pt, arc=0pt, fonttitle=\bfseries, coltitle=black,
+  colbacktitle=gris!6, #1}
+\newtcolorbox{pregunta}{enhanced, colback=acento!4, colframe=acento, boxrule=0.8pt,
+  arc=2pt, halign=center, fontupper=\large\itshape}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\cab}[1]{\textbf{\color{acento}#1}}
+
+\begin{document}
+
+% ---------- Cabecera ----------
+\thispagestyle{empty}
+\begin{center}
+  {\small\color{gris}\MakeUppercase{\master}}\\[1.2em]
+  {\color{acento}\rule{\linewidth}{1.2pt}}\\[0.8em]
+  {\Huge\bfseries \titulo\par}\vspace{0.6em}
+  {\Large\color{gris} \asignatura}\\[0.6em]
+  {\color{acento}\rule{\linewidth}{1.2pt}}\\[1em]
+  {\large \autor}\\[0.3em]
+  {\small\color{gris}\today}
+\end{center}
+\vspace{1.5em}
+
+% ---------- Enunciado ----------
+\ifdefempty{\enunciado}{}{%
+  \begin{tcolorbox}[enhanced, breakable, colback=acento!4, colframe=acento,
+      boxrule=0pt, leftrule=3pt, arc=0pt, title=Enunciado de la tarea,
+      coltitle=acento, colbacktitle=acento!4, fonttitle=\bfseries]
+    \enunciado
+  \end{tcolorbox}
+  \vspace{1em}
+}
+
+% =====================================================================
+\section{Punto de partida: ¿cuándo enseña funciones una situación?}
+% =====================================================================
+
+La pregunta que abre la actividad marca la diferencia entre \emph{usar} una función y
+\emph{aprenderla} modelizando. En el primer caso el enunciado ya trae la fórmula
+(``la distancia de frenado viene dada por $d=0{,}0059v^2$; calcula $d$ para
+$v=50$'') y el alumnado solo sustituye. En el segundo, la función es una herramienta que el
+alumnado construye porque le sirve para generalizar, interpretar y justificar su respuesta. A partir de los materiales de
+la asignatura, una situación de este segundo tipo debería cumplir, como mínimo, estas
+condiciones, que han guiado el diseño:
+
+\begin{enumerate}[leftmargin=*, nosep]
+  \item \textbf{La función aporta algo}: la pregunta no se contesta con un solo cálculo.
+  \item \textbf{Hay covariación que descubrir}: no basta con ``a más velocidad, más
+    distancia''; hay que saber \emph{cómo} cambia.
+  \item \textbf{El modelo no viene dado}: hay que decidir variables, supuestos y tipo de
+    función, y comparar más de un modelo.
+  \item \textbf{Las representaciones se necesitan unas a otras} para tomar la decisión.
+  \item \textbf{La validación es posible} y el modelo tiene límites que se pueden discutir.
+  \item \textbf{La respuesta lleva a una decisión} que se comunica a alguien real.
+\end{enumerate}
+
+Para 4.º de ESO, los materiales proponen pasar de las relaciones intuitivas a
+\emph{elegir y justificar modelos, interpretar parámetros y reconocer los límites del modelo}.
+Por eso la situación elegida obliga a decidir entre un modelo lineal y uno cuadrático, a dar
+significado físico a los parámetros y a discutir cuándo deja de funcionar el modelo.
+
+% =====================================================================
+\section{Ficha de la situación}
+% =====================================================================
+
+{\small
+\begin{xltabular}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{3.4cm}Y@{}}
+\toprule
+Título & ¿A 30 o a 50? La distancia que salva vidas \\
+\midrule
+Curso y materia & 4.º de ESO, Matemáticas B (adaptable a Matemáticas A, ver
+  apartado~\ref{sec:diversidad}). \\
+\midrule
+Temporalización & 4 sesiones de 55 minutos y una presentación final breve. \\
+\midrule
+Contexto & Desde el 11 de mayo de 2021, el límite genérico en las vías urbanas con un único
+  carril por sentido es de 30~km/h (art.~50 del Reglamento General de Circulación, en la
+  redacción del Real Decreto 970/2020; \cite{rd970}). La calle de nuestro instituto tiene coches aparcados a ambos
+  lados, y a la entrada y a la salida hay alumnado que cruza entre ellos. Algunas familias
+  dicen que la medida no sirve de nada y otras piden incluso un paso elevado. \\
+\midrule
+Pregunta generadora & Si un niño aparece de repente entre dos coches aparcados a unos
+  \textbf{15~m} de un coche, ¿a qué velocidad máxima puede ir el coche para detenerse a
+  tiempo? ¿Está justificado el límite de 30~km/h en la calle del instituto? \\
+\midrule
+Qué hará el alumnado & Medir su propio tiempo de reacción, analizar una tabla de distancias
+  de frenado, comparar modelos (lineal y cuadrático), construir la función de distancia de
+  detención, resolver la ecuación $D(v)=15$, estudiar cómo cambia la respuesta con la lluvia
+  o con el móvil y defender una recomendación. \\
+\midrule
+Producto final & Un informe breve (o carta) dirigido a la junta municipal del distrito, con el
+  modelo, la gráfica, la velocidad recomendada y los límites del modelo, y una presentación
+  de 3 minutos por grupo. \\
+\midrule
+Variables & Velocidad $v$ (km/h, variable independiente); tiempo de reacción $t_r$ (s);
+  distancia de reacción $d_r$ (m); distancia de frenado $d_f$ (m); distancia de detención
+  $D=d_r+d_f$ (m); deceleración $a$ (m/s\textsuperscript{2}, parámetro según el firme). \\
+\midrule
+Saberes principales & Relaciones lineales y no lineales, funciones lineales y cuadráticas,
+  tasa de variación media, dominio, ecuaciones de segundo grado, pertinencia de una regresión
+  lineal y ajuste con herramientas tecnológicas (apartado~\ref{sec:curriculo}). \\
+\midrule
+Representaciones & Verbal (historia y recomendación), tabla (datos y cálculos), gráfica
+  (puntos, recta y parábola), algebraica ($D(v)=\frac{t_r}{3{,}6}v+kv^2$) y dinámica
+  (deslizadores en GeoGebra). \\
+\midrule
+Recursos & Reglas de 30~cm, hoja de trabajo, hoja de cálculo o GeoGebra/Desmos, plano de la
+  calle (Google Maps o medido con cinta métrica), proyector. \\
+\midrule
+Conexiones & Física y Química (movimiento uniformemente acelerado), Educación Vial, ODS~3
+  (meta 3.6, reducir las víctimas de tráfico) y ODS~11 (ciudades sostenibles). \\
+\bottomrule
+\end{xltabular}\addtocounter{table}{-1}% sin pie: no cuenta como tabla
+}
+
+\subsection{Justificación curricular}\label{sec:curriculo}
+
+La situación se apoya en el currículo de Matemáticas B de 4.º de ESO del Decreto~65/2022 de
+la Comunidad de Madrid \parencite{decreto65}. Las referencias de página
+corresponden a la paginación del BOCM.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{3.2cm}YY@{}}
+\toprule
+\textbf{Sentido / bloque} & \textbf{Saber del decreto} & \textbf{Dónde aparece en la situación} \\
+\midrule
+D.2. Modelo matemático & ``Modelización y resolución de problemas de la vida cotidiana
+  mediante representaciones matemáticas y lenguaje algebraico, haciendo uso de distintos
+  tipos de funciones'' (p.~642). & Todo el ciclo: de la calle del instituto a $D(v)$ y vuelta. \\
+\midrule
+D.3. Variable & ``Relaciones entre cantidades y sus tasas de cambio'' (p.~642). &
+  Cuánto aumenta la distancia por cada 10~km/h más. \\
+\midrule
+D.5. Relaciones y funciones & ``Relaciones lineales y no lineales: identificación y
+  comparación de diferentes modos de representación'', dominio e imagen, tasa de variación
+  media, funciones lineales y cuadráticas (pp.~642--643). & Comparar el modelo lineal con el
+  cuadrático; dominio contextual de $v$. \\
+\midrule
+D.4. Igualdad y desigualdad & ``Estrategias de discusión y búsqueda de soluciones en
+  ecuaciones lineales y no lineales sencillas en situaciones de la vida cotidiana''
+  (p.~642). & Resolver $D(v)=15$ y $D(v)\le 15$ y descartar la solución negativa. \\
+\midrule
+B.2. Cambio & ``Estudio gráfico del crecimiento y decrecimiento de funciones \ldots\ tasas
+  de variación absoluta, relativa y media'' (p.~641). & Lectura de la gráfica y de las
+  tasas de variación. \\
+\midrule
+E.1. Organización y análisis de datos & ``Interpretación de la relación entre dos
+  variables, valorando gráficamente con herramientas tecnológicas la pertinencia de realizar
+  una regresión lineal'' (p.~643). & La recta ajusta con $r\approx0{,}99$, pero los
+  residuos y la ordenada negativa muestran que no es pertinente. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Los criterios de evaluación de Matemáticas B de 4.º de ESO que se trabajan son (pp.~639--640):
+1.1 (reformular el problema de forma verbal y gráfica), 1.2 (analizar y seleccionar
+estrategias), 1.3 (obtener todas las soluciones con herramientas tecnológicas), 2.1 y 2.2 (comprobar la corrección de las soluciones y justificar la solución
+óptima desde diferentes perspectivas), 3.1 (formular y comprobar conjeturas), 3.3 (emplear
+herramientas tecnológicas), 6.1 (situaciones del mundo real que se resuelven inferiendo,
+midiendo, comunicando y prediciendo), 7.1 (representar matemáticamente la información), 7.2 (seleccionar formas de
+representación), 8.1
+(comunicar conclusiones) y 10.1 (colaborar en equipos heterogéneos).
+
+% =====================================================================
+\section{Guía de diseño}
+% =====================================================================
+
+\subsection{Situación y pregunta generadora}
+
+La sesión empieza con una imagen de la calle del instituto a la hora de salida (tomada por el
+profesorado) y una pregunta en la pizarra, sin datos:
+
+\begin{pregunta}
+Un niño sale corriendo entre dos coches aparcados a 15~m de un coche que se acerca.\\
+¿A qué velocidad tendría que ir el coche para no atropellarlo?
+\end{pregunta}
+
+El planteamiento sigue la idea de los ``tres actos'' de Dan Meyer: primero una situación
+visual y una pregunta que el alumnado se hace solo; después, la información que piden; por
+último, el contraste con la realidad. Antes de calcular, cada estudiante escribe una
+estimación (``una velocidad que seguro que es demasiado alta, una que seguro que es
+demasiado baja y tu apuesta''). Estas estimaciones se recuperan en la validación.
+
+\textbf{Qué aporta la función.} La pregunta pide una velocidad a partir de una
+distancia, es decir, \emph{invertir} una relación que el alumnado todavía no tiene. No se
+puede responder con una regla de tres: la distancia de detención no es proporcional a la
+velocidad. Además, la segunda parte (``¿está justificado el límite?'') obliga a comparar
+escenarios (lluvia, distracción, conductor novel), para lo que conviene tener la relación completa y
+no un único valor (un tanteo o una simulación darían un número, pero no una justificación). Esta es la diferencia con un ejercicio de sustitución en una fórmula dada.
+
+\textbf{Por qué el contexto no es un adorno.} El alumnado cruza esa calle a diario, muchos van
+en bicicleta o patinete y pronto podrán sacarse el permiso de ciclomotor. La conclusión se
+dirige a un destinatario real, y el tema se trata desde la prevención, sin imágenes de
+accidentes.
+
+\textbf{Información que no se da de entrada.} Se espera que el alumnado la pida: cuánto
+tarda el conductor en reaccionar, cuánto le cuesta frenar, si el suelo está seco o mojado.
+La primera pregunta del docente es ``¿qué necesitamos saber?'', no ``usad esta fórmula''.
+
+\subsection{Variables y covariación}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lp{2.3cm}Y@{}}
+\toprule
+\textbf{Magnitud} & \textbf{Papel} & \textbf{Significado, unidades y dominio en el contexto} \\
+\midrule
+$v$ & Independiente & Velocidad del coche al ver al niño (km/h). Dominio contextual:
+  $0\le v\le 50$ en ciudad; los datos llegan a 120~km/h. \\
+$t_r$ & Parámetro & Tiempo de percepción y reacción (s). Se mide en clase y se discute:
+  en el laboratorio sale unos 0,2~s; la DGT considera normal 0,75~s y da un rango de
+  0,5 a 1,5~s \parencite[184, 232]{dgt2026}. \\
+$k$ & Parámetro & Coeficiente de frenado (m por (km/h)\textsuperscript{2}), que depende
+  del firme y del vehículo. Con la tabla~\ref{tab:datos}, $k\approx0{,}0059$ en seco (unos
+  6,5~m/s\textsuperscript{2}). La tabla~\ref{tab:revista} da $k\approx0{,}0040$ en seco y
+  $0{,}0079$ en mojado. \\
+$d_r$ & Dependiente & Distancia recorrida antes de pisar el freno (m):
+  $d_r=\dfrac{v}{3{,}6}\,t_r$. Lineal en $v$. \\
+$d_f$ & Dependiente & Distancia recorrida frenando (m): $d_f=k v^2$. Cuadrática en $v$. \\
+$D$ & Dependiente & Distancia de detención (m): $D(v)=d_r+d_f$. Es la que responde
+  a la pregunta. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Razonamiento covariacional que se busca.} El diseño quiere que el alumnado pase por
+tres niveles de razonamiento sobre el cambio, que el docente hace explícitos con preguntas:
+
+\begin{enumerate}[leftmargin=*]
+  \item \emph{Dirección del cambio}: ``si la velocidad aumenta, la distancia aumenta''. Es
+    lo que todos saben y no basta para decidir.
+  \item \emph{Cantidad de cambio}: ``¿cuántos metros más se necesitan por cada km/h
+    más?''. En la tabla de frenado la tasa de variación media no es constante: de 50 a
+    80~km/h, unos 0,77~m por cada km/h; de 100 a 120~km/h, unos 1,3~m. La tasa crece:
+    el modelo no puede ser lineal.
+  \item \emph{Relación multiplicativa}: ``si duplico la velocidad, ¿qué le pasa a la
+    distancia de frenado?''. De 50 a 100~km/h la distancia pasa de 15 a 59~m, casi el
+    cuádruple. Esta regularidad lleva a $d_f=k v^2$, y la propia DGT lo explica así: ``si se
+    duplica la velocidad, se cuadruplica la distancia'' \parencite[185]{dgt2026}.
+\end{enumerate}
+
+La distancia de reacción, en cambio, aumenta siempre lo mismo por cada km/h (proporcionalidad
+directa). La función final combina una parte lineal y otra cuadrática, y la pregunta
+``¿qué parte pesa más a 30~km/h y cuál a 100~km/h?'' hace ver el papel de cada término.
+
+\subsection{Ciclo de modelización}
+
+Se usa el ciclo de modelización de siete pasos de \textcite{blum2007}, que el alumnado conoce de
+forma simplificada como \emph{comprender $\to$ simplificar $\to$ matematizar $\to$ resolver
+$\to$ interpretar $\to$ validar $\to$ comunicar}. La figura~\ref{fig:ciclo} lo concreta para
+esta situación. Como señalan los materiales de la asignatura, el ciclo no es un algoritmo
+lineal: el diseño prevé al menos dos vueltas atrás (en negro discontinuo en la figura).
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  caja/.style={draw=acento, thick, rounded corners=3pt, fill=acento!5, align=center,
+    text width=3.2cm, minimum height=1.35cm, font=\small},
+  flecha/.style={-{Stealth[length=2.5mm]}, thick, acento},
+  vuelta/.style={-{Stealth[length=2.5mm]}, thick, dashed, black!70},
+  etq/.style={font=\scriptsize\itshape, text=gris, align=center}]
+  \node[caja] (s) at (0,0) {\textbf{1. Situación real}\\ niño a 15~m, calle del instituto};
+  \node[caja] (m) at (5.4,0) {\textbf{2. Modelo real}\\ supuestos: $t_r$, $a$, suelo seco, recta};
+  \node[caja] (mm) at (10.8,0) {\textbf{3. Modelo matemático}\\ $D(v)=\frac{t_r}{3{,}6}v+kv^2$};
+  \node[caja] (r) at (10.8,-3.8) {\textbf{4. Resultado matemático}\\ $D(v)=15 \Rightarrow v\approx 32$};
+  \node[caja] (i) at (5.4,-3.8) {\textbf{5. Resultado interpretado}\\ ``a más de 32~km/h no frena a tiempo''};
+  \node[caja] (v) at (0,-3.8) {\textbf{6. Validación}\\ estimaciones, lluvia, $t_r$ real, fuentes};
+  \draw[flecha] (s) -- node[etq, above]{comprender\\ y simplificar} (m);
+  \draw[flecha] (m) -- node[etq, above]{matematizar} (mm);
+  \draw[flecha] (mm) -- node[etq, right]{trabajar\\ matemáticamente} (r);
+  \draw[flecha] (r) -- node[etq, below]{interpretar} (i);
+  \draw[flecha] (i) -- node[etq, below]{validar} (v);
+  \draw[flecha] (v) -- node[etq, left]{comunicar\\ y decidir} (s);
+  \draw[vuelta] (v.north east) -- node[etq, fill=white, inner sep=1pt]{revisar\\ $t_r=0{,}2$~s} (m.south west);
+  \draw[vuelta] (mm.south west) -- node[etq, fill=white, inner sep=1pt]{la recta\\ no sirve} (m.south east);
+\end{tikzpicture}
+\caption{Ciclo de modelización aplicado a la situación (adaptado de \cite{blum2007}).
+Las flechas discontinuas son las vueltas atrás previstas.}
+\label{fig:ciclo}
+\end{figure}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{2.6cm}YY@{}}
+\toprule
+\textbf{Fase} & \textbf{Qué hace el alumnado} & \textbf{Qué decide o descubre} \\
+\midrule
+Comprender & Estima, pregunta qué información falta, dibuja la escena. & Que hay un tiempo
+  en el que el coche sigue a la misma velocidad antes de frenar. \\
+Simplificar & Elige supuestos: conductor atento, suelo seco, calle recta, coche en buen
+  estado, el niño se para. & Que la respuesta depende de esos supuestos y hay que escribirlos. \\
+Matematizar & Mide $t_r$ con la regla; organiza la tabla de frenado; prueba un ajuste
+  lineal y uno cuadrático. & Que la recta tiene $r\approx0{,}99$ pero predice distancias
+  negativas a baja velocidad; que la parábola por el origen encaja mejor. \\
+Trabajar & Construye $D(v)$, la representa, resuelve $D(v)=15$ con la fórmula y con la
+  gráfica. & Dos soluciones de la ecuación; solo una tiene sentido. \\
+Interpretar & Traduce: ``a 32~km/h justo se detiene; a 50~km/h llega al niño
+  prácticamente sin frenar''. & El significado de los parámetros y del dominio. \\
+Validar & Compara con sus estimaciones; cambia $t_r$ y $a$ (lluvia, móvil); busca
+  datos de fuentes oficiales. & Qué supuesto es más frágil y cuándo deja de servir el
+  modelo. \\
+Comunicar & Redacta el informe y lo presenta. & Una recomendación argumentada, con sus
+  límites. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Datos de trabajo.} Los datos son oficiales y se entregan con su fuente. La
+tabla~\ref{tab:datos} recoge la figura ``Distancia de detención en función de la
+velocidad'' del \emph{Manual~II. Cuestiones de seguridad vial} de la DGT \parencite[183]{dgt2026}, elaborada
+por DGT/INTRAS con datos del Transport Research Laboratory (2007), en seco. La
+tabla~\ref{tab:revista} recoge la infografía de la revista \emph{Tráfico y Seguridad Vial}
+de la DGT que reproduce el mismo manual \parencite[698]{dgt2026}, con un tiempo de reacción de 1~s y con
+firme seco y mojado. La primera se usa para construir el modelo; la segunda, para validarlo.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Velocidad $v$ (km/h) & 50 & 80 & 100 & 120 \\
+\midrule
+Distancia de reacción $d_r$ (m) & 10 & 17 & 21 & 25 \\
+Distancia de frenado $d_f$ (m) & 15 & 38 & 59 & 85 \\
+Distancia de detención $D$ (m) & 25 & 55 & 80 & 110 \\
+\bottomrule
+\end{tabular}
+\caption{Distancias de detención en seco (\cite[183]{dgt2026}; fuente original:
+Transport Research Laboratory, 2007). Es la tabla que recibe el alumnado.}
+\label{tab:datos}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{lccc|ccc}
+\toprule
+ & \multicolumn{3}{c|}{Seco} & \multicolumn{3}{c}{Mojado} \\
+Velocidad $v$ (km/h) & 50 & 90 & 120 & 50 & 90 & 120 \\
+\midrule
+Reacción (m) & 14 & 25 & 33 & 14 & 25 & 33 \\
+Frenado (m) & 10 & 32 & 57 & 20 & 64 & 113 \\
+Detención (m) & 24 & 57 & 90 & 34 & 89 & 146 \\
+\bottomrule
+\end{tabular}
+\caption{Infografía ``A 120~km/h, ni un campo de fútbol'' (revista \emph{Tráfico y
+Seguridad Vial}, DGT; reproducida en \cite[698]{dgt2026}). Supone 1~s de
+reacción.}
+\label{tab:revista}
+\end{table}
+
+Las dos tablas no coinciden en seco (a 50~km/h, 15 frente a 10~m de frenado; $k\approx
+0{,}0059$ frente a $0{,}0040$), porque parten de vehículos y supuestos distintos: buena
+ocasión para validar (``¿por qué dos fuentes oficiales dan cifras distintas?''). Por eso el
+efecto de la lluvia solo se lee \emph{dentro} de la tabla~\ref{tab:revista}, donde el
+frenado se duplica ($k$ pasa de 0,0040 a 0,0079); comparar el seco de una tabla con el
+mojado de la otra mezclaría la lluvia con la diferencia entre fuentes. De la primera tabla
+se deduce además el tiempo de reacción que supone la DGT (10~m a 50~km/h: unos 0,72~s).
+
+\textbf{Medición del tiempo de reacción.} Un compañero sujeta una regla de 30~cm en
+vertical y la suelta sin avisar; el otro la atrapa entre los dedos. La distancia que cae la
+regla $s$ (en metros) y el tiempo $t$ se relacionan por $s=\tfrac12 g t^2$, es decir,
+$t=\sqrt{2s/9{,}8}$. El docente puede dar esta relación o, mejor, una tabla de calibración
+($5$~cm $\to 0{,}10$~s; $10$~cm $\to 0{,}14$~s; $20$~cm $\to 0{,}20$~s; $30$~cm $\to
+0{,}25$~s) y preguntar por qué la escala de la regla ``no es uniforme''. Así aparece una
+segunda relación no lineal que el alumnado lee antes de usarla.
+
+\subsection{Representaciones}
+
+Siguiendo la idea de que ``las representaciones deben conversar'', cada una se introduce
+porque responde a una pregunta que las otras no contestan bien.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{2.6cm}YY@{}}
+\toprule
+\textbf{Representación} & \textbf{Pregunta que la hace necesaria} & \textbf{Qué aporta en esta situación} \\
+\midrule
+Verbal & ¿Cómo se lo explicarías a alguien que no sabe matemáticas? & La historia, los
+  supuestos y la recomendación final a la junta municipal. \\
+Tabla & ¿Qué regularidad observas? & Tasas de variación no constantes; al duplicar
+  $v$, $d_f$ se multiplica casi por 4. \\
+Gráfica & ¿Dónde cambia más deprisa? ¿Dónde corta la línea de 15~m? & Forma curva; la
+  recta no pasa por los puntos de los extremos; la solución de $D(v)=15$ se ve como un
+  corte. \\
+Fórmula & ¿Qué papel tiene cada parámetro? & $t_r$ controla la parte lineal y $k$ la
+  curvatura; se puede resolver $D(v)=15$ con exactitud. \\
+Dinámica & ¿Qué pasa si llueve o si el conductor mira el móvil? & Con deslizadores para
+  $t_r$ y $k$ se ve cómo se desplaza la velocidad segura. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+La figura~\ref{fig:modelos} muestra las dos gráficas que se espera que aparezcan en la
+puesta en común. A la izquierda, la comparación entre el ajuste lineal (que una hoja de
+cálculo da como $d_f\approx0{,}99v-37{,}5$, con $r\approx0{,}992$) y el modelo cuadrático
+$d_f\approx0{,}0059v^2$. La recta predice una distancia de frenado negativa por debajo de
+38~km/h (unos $-8$~m a 30~km/h), justo en el rango que nos interesa. A la derecha, la distancia de detención con $t_r=1$~s, dividida en
+sus dos partes, y la línea de 15~m.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.5\linewidth, height=5.4cm, xmin=0, xmax=130, ymin=-40, ymax=95,
+  xlabel={$v$ (km/h)}, ylabel={$d_f$ (m)}, grid=major, grid style={gris!20},
+  legend pos=north west, legend style={font=\scriptsize, fill=white, fill opacity=0.9,
+  text opacity=1}, tick label style={font=\scriptsize}, label style={font=\small},
+  title={\small Frenado: ¿recta o parábola?}]
+  \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {
+    (50,15) (80,38) (100,59) (120,85)};
+  \addlegendentry{datos DGT}
+  \addplot[azul, thick, domain=0:130] {0.9916*x-37.514};
+  \addlegendentry{lineal}
+  \addplot[acento, thick, domain=0:130, samples=60] {0.0059*x^2};
+  \addlegendentry{cuadrático}
+  \draw[gris, densely dotted] (axis cs:0,0) -- (axis cs:130,0);
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.5\linewidth, height=5.4cm, xmin=0, xmax=70, ymin=0, ymax=45,
+  xlabel={$v$ (km/h)}, ylabel={distancia (m)}, grid=major, grid style={gris!20},
+  legend pos=north west, legend style={font=\scriptsize, fill=white, fill opacity=0.9,
+  text opacity=1}, tick label style={font=\scriptsize}, label style={font=\small},
+  title={\small Detención con $t_r=1$ s}]
+  \addplot[azul, thick, dashed, domain=0:70] {x/3.6};
+  \addlegendentry{reacción $d_r$}
+  \addplot[verde, thick, dashed, domain=0:70, samples=50] {0.0059*x^2};
+  \addlegendentry{frenado $d_f$}
+  \addplot[acento, very thick, domain=0:70, samples=50] {x/3.6+0.0059*x^2};
+  \addlegendentry{detención $D$}
+  \addplot[black, thin, domain=0:70] {15};
+  \draw[black, densely dotted] (axis cs:32.1,0) -- (axis cs:32.1,15);
+  \node[font=\scriptsize, anchor=south west] at (axis cs:1,15) {niño a 15 m};
+  \node[font=\scriptsize, anchor=south west, fill=white, inner sep=1pt] at (axis cs:33,1) {$\approx 32$ km/h};
+\end{axis}
+\end{tikzpicture}
+\caption{Izquierda: los datos de frenado de la tabla~\ref{tab:datos} con el ajuste lineal y
+el modelo cuadrático. Derecha: distancia de detención y sus dos componentes.}
+\label{fig:modelos}
+\end{figure}
+
+\textbf{Resultado esperado.} Ajustando $d_f=kv^2$ a la tabla~\ref{tab:datos} sale
+$k\approx0{,}0059$ (los cocientes $d_f/v^2$ van de 0,0059 a 0,0060). Con $t_r=1$~s, el
+valor ``en condiciones normales'' de la infografía de la DGT,
+\[
+  D(v)=\frac{v}{3{,}6}+0{,}0059\,v^2 = 15
+  \;\Longrightarrow\; 0{,}0059\,v^2+0{,}278\,v-15=0
+  \;\Longrightarrow\; v\approx 32{,}1 \text{ km/h}
+\]
+(la otra raíz, negativa, no pertenece al dominio). A 30~km/h el coche se detiene en unos
+14~m; a 50~km/h necesita unos 29~m y, como en el tiempo de reacción ya recorre casi 14~m,
+llega al niño prácticamente sin haber frenado. Una regla de tres con el dato de 50~km/h
+daría unos 26~km/h: la relación no es proporcional. La tabla~\ref{tab:sensibilidad} recoge el
+análisis de sensibilidad que se pide en la validación.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{ccccc}
+\toprule
+$t_r$ (s) & Firme ($k$) & $D(30)$ (m) & $D(50)$ (m) & velocidad máxima para 15 m \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Efecto del tiempo de reacción (modelo de la tabla~\ref{tab:datos})}} \\
+0,75 (DGT, normal) & seco (0,0059) & 11,6 & 25,2 & 35,8 km/h \\
+1 & seco (0,0059) & 13,6 & 28,6 & 32,1 km/h \\
+1,5 (máximo DGT) & seco (0,0059) & 17,8 & 35,6 & 26,2 km/h \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Efecto de la lluvia (coeficientes de la tabla~\ref{tab:revista})}} \\
+1 & seco (0,0040) & 11,9 & 23,9 & 35,7 km/h \\
+1 & mojado (0,0079) & 15,4 & 33,6 & 29,4 km/h \\
+1,5 & mojado (0,0079) & 19,6 & 40,6 & 24,6 km/h \\
+\bottomrule
+\end{tabular}
+\caption{Sensibilidad del modelo, calculada con los valores de $k$ que se indican. Cada bloque usa coeficientes de una sola fuente, para
+que las diferencias no se deban a la fuente: las filas de bloques distintos no son comparables entre sí. En
+ningún escenario 50~km/h permite detenerse en 15~m; con lluvia o un tiempo de reacción
+largo, ni siquiera 30~km/h.}
+\label{tab:sensibilidad}
+\end{table}
+
+\subsection{Anticipación didáctica}
+
+\subsubsection*{Estrategias que se esperan}
+
+\begin{itemize}[leftmargin=*, nosep]
+  \item \textbf{Proporcional ingenua}: ``si a 50 frena en 15~m, a 100 frenará en 30~m''.
+    Útil como primera conjetura; la tabla (59~m) la desmiente.
+  \item \textbf{Solo frenado}: resuelven $0{,}0059v^2=15$ y responden ``unos 50~km/h''
+    porque se olvidan de la distancia de reacción. Es el error de modelo más probable y el
+    más valioso para la puesta en común: justo el límite antiguo.
+  \item \textbf{Ajuste lineal con tecnología}: la hoja de cálculo da $r\approx0{,}99$ y lo
+    toman como prueba de que el modelo es bueno.
+  \item \textbf{Razonamiento multiplicativo}: detectan que al duplicar $v$ la distancia se
+    cuadruplica y proponen $d_f=kv^2$; calculan $k$ con un par de datos o con varios.
+  \item \textbf{Ensayo y error con la fórmula} o \textbf{lectura gráfica} para resolver
+    $D(v)=15$ en lugar de la fórmula de segundo grado. Se aceptan y se comparan.
+\end{itemize}
+
+\subsubsection*{Errores y obstáculos previsibles}
+
+{\small
+\begin{xltabular}{\linewidth}{@{}p{4.2cm}YY@{}}
+\toprule
+\textbf{Error u obstáculo} & \textbf{Cómo se manifiesta} & \textbf{Intervención prevista} \\
+\midrule
+``La gráfica es un dibujo'' & Unen los puntos con segmentos o dibujan una curva
+  ``bonita'' sin pensar qué representa un punto. & ``¿Qué significa el punto (80;~38) en
+  la calle?'' ``¿Y un punto entre dos datos?'' \\
+Mezcla de unidades & Multiplican km/h por segundos y obtienen ``metros'' 3,6 veces mayores. &
+  ``¿Cuántos metros recorres en un segundo a 36~km/h?'' Que lo comprueben con un caso
+  sencillo. \\
+``Un $r$ alto es un buen modelo'' & Aceptan la recta por $r\approx0{,}99$. & ``¿Cuánto
+  frena un coche a 30~km/h según tu recta?'' (sale negativo). Mirar los residuos:
+  positivos, negativos, negativos, positivos. \\
+``Toda fórmula vale para todo $v$'' & Dan como válidas las dos raíces o extrapolan a
+  200~km/h. & Discutir dominio matemático frente a dominio contextual. \\
+``La pendiente es un número que se calcula'' & No interpretan $\frac{t_r}{3{,}6}$ ni $k$. &
+  ``¿Qué significa en la calle que $k$ sea mayor?'' ``¿Qué cambiaría si llueve?'' \\
+Confiar en su $t_r$ de laboratorio & Usan 0,2~s y obtienen unos 46~km/h: sobrestiman mucho la velocidad límite (32~km/h). &
+  ``¿Sabías cuándo iba a caer la regla? ¿Y el conductor sabe cuándo saldrá el niño?''
+  (vuelta atrás en el ciclo). \\
+``El modelo da la respuesta exacta'' & Recomiendan ``32,1~km/h''. & ``¿Qué precisión tiene
+  sentido? ¿Qué margen dejarías?'' Comparar escenarios de la tabla~\ref{tab:sensibilidad}. \\
+\bottomrule
+\end{xltabular}\addtocounter{table}{-1}% sin pie: no cuenta como tabla
+}
+
+\subsubsection*{Ayudas graduadas}
+
+Las ayudas van de menor a mayor intervención y se dan solo cuando el grupo está bloqueado,
+para no rebajar la demanda cognitiva:
+\begin{enumerate}[leftmargin=*, label=\textbf{A\arabic*.}]
+  \item Pregunta que devuelve la responsabilidad: ``¿qué está cambiando?'', ``¿qué pasa
+    desde que el conductor ve al niño hasta que pisa el freno?''.
+  \item Sugerencia de representación: ``haced una columna con las diferencias'',
+    ``representad los puntos antes de elegir la función''.
+  \item Comparación guiada: ``calculad $d_f/v$ y $d_f/v^2$ para cada fila; ¿cuál es casi
+    constante?''.
+  \item Ejemplo parcial: se resuelve con el grupo el caso de 30~km/h completo y ellos hacen el
+    de 50~km/h.
+\end{enumerate}
+
+% =====================================================================
+\section{Guía docente}
+% =====================================================================
+
+\subsection{Secuencia de sesiones}
+
+La secuencia sigue el esquema de orquestación de los materiales: \emph{antes,
+lanzamiento, trabajo, puesta en común y cierre}. El alumnado trabaja en grupos heterogéneos
+de 3--4 con roles rotatorios (coordinación, registro, tecnología y portavoz).
+
+\begin{idea}[title={Antes de empezar (trabajo del docente)}]
+Hacer la foto de la calle y medir con el alumnado o en Google Maps la distancia entre coches
+aparcados y el paso de peatones. Preparar la tabla, la hoja de trabajo y un archivo de
+GeoGebra con deslizadores para $t_r$ y $a$. Resolver la tarea con varios métodos y repasar
+la tabla de errores previsibles. Coordinarse con Física y Química por si ya han visto el
+movimiento uniformemente acelerado.
+\end{idea}
+
+{\small
+\begin{xltabular}{\linewidth}{@{}p{2.25cm}Y@{}}
+\toprule
+\textbf{Sesión} & \textbf{Desarrollo} \\
+\midrule
+\cab{1. Comprender} &
+  \textbf{Lanzamiento (15 min).} Foto de la calle y pregunta sin datos. Estimación
+  individual (alta, baja y apuesta) en un pósit. Lluvia de ideas: ``¿qué necesitamos
+  saber?''. Se acuerda el producto final y el destinatario, no el camino.\newline
+  \textbf{Trabajo (30 min).} Experimento de la regla: cada estudiante hace 5 intentos y
+  calcula la media con la tabla de calibración. Debate: ¿qué parte del recorrido del coche
+  depende del tiempo de reacción? Primera fórmula: $d_r=\frac{v}{3{,}6}t_r$.\newline
+  \textbf{Cierre (10 min).} Cada grupo escribe sus supuestos en el diario de modelización. \\
+\midrule
+\cab{2. Matematizar} &
+  \textbf{Trabajo (35 min).} Tabla de frenado. Representar los datos; calcular diferencias
+  y tasas de variación media; probar un ajuste lineal con la hoja de cálculo y discutir si
+  es pertinente; buscar un modelo mejor ($d_f=kv^2$) y estimar $k$.\newline
+  \textbf{Puesta en común (20 min).} El docente elige y ordena producciones: primero un
+  grupo con el modelo lineal, después uno con las diferencias, por último uno con
+  $d_f/v^2$. Se institucionaliza: cuándo una relación es lineal, cuándo no y cómo se
+  reconoce en tabla, gráfica y fórmula. \\
+\midrule
+\cab{3. Resolver e interpretar} &
+  \textbf{Trabajo (35 min).} Construir $D(v)=d_r+d_f$, representarla con las dos
+  componentes y resolver $D(v)=15$ con la gráfica y con la fórmula. Interpretar: qué ocurre
+  a 30 y a 50~km/h, qué significa la raíz negativa, qué término pesa más a cada
+  velocidad.\newline
+  \textbf{Puesta en común (20 min).} Comparar métodos de resolución y sus resultados.
+  Recuperar las estimaciones de la sesión 1: ¿quién se acercó? ¿Por qué nos equivocamos
+  tanto? \\
+\midrule
+\cab{4. Validar y comunicar} &
+  \textbf{Trabajo (40 min).} Con GeoGebra, cambiar $t_r$ y $k$ (lluvia, móvil, conductor
+  novel) y completar una tabla de escenarios. Debatir qué valor de $t_r$ usar y por qué no
+  vale el de la regla. Contrastar con la infografía de la DGT en seco y en mojado
+  (tabla~\ref{tab:revista}) y discutir por qué las dos fuentes oficiales no coinciden. Redactar el informe.\newline
+  \textbf{Cierre (15 min).} Institucionalización final: función como modelo, papel de los
+  parámetros, dominio contextual y límites del modelo. Ticket de salida. \\
+\midrule
+\cab{Presentación} & Cada grupo presenta en 3 minutos su recomendación. El resto hace una
+  pregunta crítica y una sugerencia (coevaluación). \\
+\bottomrule
+\end{xltabular}\addtocounter{table}{-1}% sin pie: no cuenta como tabla
+}
+
+\subsection{Atención a la diversidad}\label{sec:diversidad}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Apoyo}: ayudas graduadas A1--A4; hoja de trabajo con la tabla de diferencias
+    ya empezada; uso de la gráfica en lugar de la fórmula para resolver $D(v)=15$.
+  \item \textbf{Ampliación}: calcular a qué velocidad atropella el coche al niño si va a
+    50~km/h. Es una función definida a trozos: si el coche no ha empezado a frenar, la
+    velocidad de impacto es la inicial; si ha empezado, es
+    $\sqrt{v_0^2-2a(15-d_r)}$ (en m/s, con $a\approx6{,}5$~m/s\textsuperscript{2},
+    la deceleración que corresponde a $k\approx0{,}0059$); si se detiene, es cero. Con
+    $t_r=1$~s sale casi 48~km/h.
+  \item \textbf{Matemáticas A}: se mantiene la situación (los saberes de funciones lineales,
+    cuadráticas y definidas a trozos también están en Matemáticas A) y se sustituye el
+    ajuste con regresión por el razonamiento con las diferencias y con $d_f/v^2$.
+  \item \textbf{Accesibilidad}: el experimento de la regla tiene alternativa digital
+    (pruebas de tiempo de reacción en el ordenador) para alumnado con dificultades motoras.
+\end{itemize}
+
+% =====================================================================
+\section{Evaluación basada en procesos}
+% =====================================================================
+
+Se evalúa el proceso de modelización completo, no solo el modelo final. Las evidencias se
+recogen a lo largo de las cuatro sesiones: diario de modelización del grupo (supuestos,
+decisiones y cambios de rumbo), representaciones y cálculos, intervenciones en las puestas
+en común, informe final, presentación y reflexión individual.
+
+{\scriptsize
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}YYYY>{\raggedright\arraybackslash}p{1.3cm}@{}}
+\toprule
+\textbf{Dimensión} & \textbf{1. Inicial} & \textbf{2. En desarrollo} & \textbf{3. Adquirido} &
+  \textbf{4. Avanzado} & \textbf{Criterios} \\
+\midrule
+\textbf{Comprensión} & No identifica qué magnitudes intervienen. & Identifica la velocidad y
+  la distancia, pero no el tiempo de reacción. & Identifica magnitudes, objetivo y
+  condiciones, con unidades. & Además explica qué información falta y por qué es
+  necesaria. & 1.1, 6.1 \\
+\midrule
+\textbf{Matematización} & Aplica una proporción sin justificarla. & Formula supuestos,
+  pero elige el modelo lineal sin cuestionarlo. & Define variables y supuestos y elige el
+  modelo cuadrático con argumentos de la tabla o la gráfica. & Compara modelos con varios
+  argumentos (tasas, residuos, dominio) y justifica la elección. & 1.2, 3.1 \\
+\midrule
+\textbf{Trabajo matemático} & Cálculos con errores graves (unidades, ecuación). &
+  Construye $D(v)$ con algún error o la resuelve solo de un modo. & Construye $D(v)$, la
+  representa y resuelve $D(v)=15$ correctamente. & Usa y coordina varios métodos
+  (gráfico, algebraico, tecnológico) y los compara. & 1.3, 3.3, 7.2 \\
+\midrule
+\textbf{Interpretación} & Da un número sin unidades ni contexto. & Interpreta el resultado,
+  pero no los parámetros. & Traduce resultados y parámetros al contexto y descarta la raíz
+  negativa. & Comunica con claridad para un destinatario no experto. & 7.1, 8.1 \\
+\midrule
+\textbf{Validación} & No contrasta el resultado. & Lo compara con su estimación inicial. &
+  Analiza cómo cambia con $t_r$ y $a$ y reconoce los límites del modelo. & Identifica el
+  supuesto más frágil, contrasta con fuentes y propone un margen de seguridad. & 2.1, 2.2 \\
+\bottomrule
+\end{xltabular}\addtocounter{table}{-1}% sin pie: no cuenta como tabla
+}
+
+\textbf{Instrumentos y peso orientativo.}
+\begin{itemize}[leftmargin=*, nosep]
+  \item Diario de modelización del grupo (proceso): 30\,\%.
+  \item Informe final y presentación (producto): 40\,\%, valorado con la rúbrica.
+  \item Observación del trabajo en equipo (criterio 10.1), con coevaluación: 10\,\%.
+  \item Reflexión individual y ticket de salida: 20\,\%. Cada grupo se autoevalúa además con la
+    misma rúbrica y compara su valoración con la del docente.
+\end{itemize}
+
+\textbf{Ticket de salida individual.} (1) ``Un compañero dice que, como a 50~km/h se frena en
+15~m, a 100~km/h se frenará en 30~m. ¿Qué le dirías?'' (2) ``Escribe el supuesto de nuestro
+modelo que menos te convence y explica qué cambiaría si fuera falso.'' (3) ``¿Qué has
+aprendido sobre las funciones que no sabías antes de esta tarea?''
+
+\textbf{Pendiente de revisión.} Es una primera versión. Habrá que comprobar si cuatro
+sesiones bastan cuando el alumnado no domina la hoja de cálculo y conocer al grupo por si
+alguien ha vivido un accidente de tráfico. Como mejora, se podrían añadir datos medidos por
+el propio alumnado (la frenada de una bicicleta grabada en vídeo).
+
+\clearpage
+\section{Consultas a herramientas de IA y otros recursos}
+% =====================================================================
+
+\subsection{Consultas a IA}
+
+Se usó un asistente de IA (Claude, de Anthropic) para proponer y verificar, no para decidir.
+
+{\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}Y@{}}
+\toprule
+\textbf{Consulta} & \textbf{Resultado y decisión} \\
+\midrule
+Proponer contextos para 4.º ESO. & Tres ideas (enfriamiento, tarifas, frenado). Se elige el
+  frenado porque enfrenta un modelo lineal con uno cuadrático. \\
+Relacionar con el currículo. & Saberes y criterios comprobados en el BOCM
+  \parencite{decreto65}. \\
+Datos de frenado y $t_r$. & La tabla generada se descartó y se sustituyó por datos de la DGT
+  \parencite{dgt2026} y el BOE \parencite{rd970}. \\
+Cálculos del modelo. & $k$, ajuste lineal y $v_{\max}$ recalculados de forma independiente. \\
+\bottomrule
+\end{xltabular}\addtocounter{table}{-1}% sin pie: no cuenta como tabla
+}
+
+\textbf{Valoración crítica.} La IA ahorra tiempo en ideas y cálculos, pero da cifras con más
+seguridad de la que justifican sus fuentes: todo dato que llega al aula está contrastado
+con una fuente oficial.
+
+\subsection{Otros recursos}
+
+\begin{itemize}[leftmargin=*]
+  \item Diapositivas de la asignatura: \emph{Enseñar funciones mediante modelización},
+    \emph{¿Cómo enseñar el concepto de función?} y \emph{Tema 2 / Tema 8: Funciones}.
+  \item La experiencia de la carrera solidaria \parencite{roca2024}, de la que se ha tomado
+    la estructura en sesiones (contextualizar, generalizar, representar y decidir) y el papel
+    de las preguntas de seguimiento.
+  \item Los recursos de Dan Meyer recomendados en las diapositivas (\emph{The three acts of
+    a mathematical story} y \emph{Graphing Stories}), para el lanzamiento sin datos y la
+    estimación previa.
+  \item GeoGebra y hoja de cálculo para el ajuste y los deslizadores.
+\end{itemize}
+
+Las fuentes consultadas directamente se recogen en la bibliografía.
+
+\printbibliography[heading=bibintoc,title={Bibliografía consultada}]
+
+% ---------- Declaración de uso de IA ----------
+\section*{Declaración de uso de inteligencia artificial}
+Para la elaboración de este documento se ha utilizado una herramienta de inteligencia
+artificial generativa (Claude, de Anthropic) como apoyo para proponer contextos, comprobar
+los cálculos del modelo, localizar los saberes y criterios en el Decreto~65/2022 y generar el
+código \LaTeX{} y las figuras. El detalle de las consultas y de cómo se han verificado está en
+el apartado anterior.
+
+El alumno ha revisado y validado todo el contenido y asume la plena responsabilidad sobre el
+documento.
+
+\end{document}

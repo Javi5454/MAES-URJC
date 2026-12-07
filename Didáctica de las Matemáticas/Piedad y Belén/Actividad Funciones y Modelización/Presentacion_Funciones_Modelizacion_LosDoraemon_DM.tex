@@ -1,0 +1,476 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% ---------- Datos ----------
+\newcommand{\grupo}{Los Doraemon}
+% Quién presenta cada bloque (podéis poner vuestros nombres)
+\newcommand{\ponA}{Javi}
+\newcommand{\ponB}{Laura}
+\newcommand{\ponC}{Héctor}
+\newcommand{\ponD}{Paloma}
+
+\title{¿A 30 o a 50?}
+\subtitle{Una situación de modelización para enseñar funciones en 4.º de ESO}
+\author{Grupo «\grupo»}
+\institute{Didáctica de las Matemáticas\\Máster en Formación del Profesorado (Matemáticas) -- URJC}
+\date{}
+
+% ---------- Paquetes ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% ---------- Estilo ----------
+\definecolor{acento}{RGB}{176,0,32}
+\definecolor{gris}{RGB}{90,90,90}
+\definecolor{azul}{RGB}{31,95,160}
+\definecolor{verde}{RGB}{40,130,70}
+
+\usetheme{default}
+\setbeamercolor{structure}{fg=acento}
+\setbeamercolor{frametitle}{fg=acento}
+\setbeamercolor{title}{fg=acento}
+\setbeamercolor{block title}{bg=acento,fg=white}
+\setbeamercolor{block body}{bg=acento!6}
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamerfont{title}{series=\bfseries,size=\huge}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}{\color{acento}\textbullet}
+\setbeamertemplate{footline}{%
+  \hbox{\hspace{1em}\color{gris}\tiny Didáctica de las Matemáticas \textbullet\ Funciones y modelización
+  \hfill\insertframenumber/\inserttotalframenumber\hspace{1em}}\vspace{0.6em}}
+\setbeamertemplate{frametitle}{%
+  \vspace{0.4em}\insertframetitle\par\vspace{-0.2em}{\color{acento}\rule{\linewidth}{0.8pt}}}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+% Etiqueta con quién presenta cada bloque
+\newcommand{\ponente}[1]{\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=north east, fill=acento, text=white, font=\scriptsize\bfseries,
+    rounded corners=2pt, inner sep=3pt] at ([xshift=-0.4cm,yshift=-0.35cm]current page.north east) {#1};
+  \end{tikzpicture}}
+
+\begin{document}
+
+% =====================================================================
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+  % Fondo: panel derecho
+  \fill[acento!7] ([xshift=-6.4cm]current page.north east) rectangle (current page.south east);
+  % Carretera inferior
+  \fill[gris!80] (current page.south west) rectangle ([yshift=1.25cm]current page.south east);
+  \draw[white, line width=1.2pt, dash pattern=on 9pt off 7pt]
+    ([yshift=0.62cm]current page.south west) -- ([yshift=0.62cm]current page.south east);
+  \fill[acento] ([yshift=1.25cm]current page.south west) rectangle ([yshift=1.4cm]current page.south east);
+  % Coche, niño y distancia
+  \begin{scope}[shift={([xshift=1.1cm,yshift=0.28cm]current page.south west)}]
+    \fill[white, rounded corners=3pt] (0,0.1) rectangle (1.6,0.55);
+    \fill[white, rounded corners=3pt] (0.35,0.5) rectangle (1.2,0.85);
+    \fill[gris!80] (0.5,0.58) rectangle (1.05,0.78);
+    \fill[black] (0.35,0.1) circle (0.13) (1.25,0.1) circle (0.13);
+    \fill[yellow!80!orange] (1.6,0.25) circle (0.06);
+  \end{scope}
+  \begin{scope}[shift={([xshift=9.9cm,yshift=0.25cm]current page.south west)}]
+    \fill[white] (0,0.95) circle (0.13);
+    \draw[white, line width=2pt, line cap=round] (0,0.8) -- (0,0.45) (0,0.45) -- (-0.15,0.1) (0,0.45) -- (0.15,0.1)
+      (-0.2,0.7) -- (0.2,0.7);
+  \end{scope}
+  \draw[white, thick, <->, >=Stealth] ([xshift=2.85cm,yshift=1.05cm]current page.south west)
+    -- node[fill=gris!80, inner sep=1pt, font=\scriptsize\bfseries, text=white]{15 m}
+    ([xshift=9.6cm,yshift=1.05cm]current page.south west);
+  % Título
+  \node[anchor=north west, text width=8.6cm, align=left] at ([xshift=0.8cm,yshift=-0.75cm]current page.north west) {%
+    {\scriptsize\color{gris}\MakeUppercase{Didáctica de las Matemáticas}}\\[0.25cm]
+    {\fontsize{34}{38}\selectfont\bfseries\color{acento} ¿A 30 o a 50?}\\[0.25cm]
+    {\large\color{black!80} Una situación de modelización para\\ enseñar funciones en 4.º de ESO}\\[0.45cm]
+    {\color{acento}\rule{2.2cm}{2pt}}\\[0.3cm]
+    \tikz\node[fill=acento, text=white, rounded corners=8pt, inner xsep=10pt, inner ysep=5pt,
+      font=\normalsize\bfseries]{Grupo «\grupo»};\\[0.35cm]
+    {\scriptsize\color{gris} Máster en Formación del Profesorado (Matemáticas) \textbullet\ URJC}};
+  % Señales de velocidad
+  \node[circle, fill=white, draw=acento, line width=3.6pt, minimum size=1.45cm,
+    font=\bfseries\fontsize{16}{16}\selectfont, text=black]
+    at ([xshift=-4.9cm, yshift=-1.6cm]current page.north east) {30};
+  \node[circle, fill=white, draw=acento, line width=4.8pt, minimum size=1.9cm,
+    font=\bfseries\fontsize{21}{21}\selectfont, text=black]
+    at ([xshift=-2.8cm, yshift=-1.3cm]current page.north east) {50};
+  % Mini gráfica D(v)
+  \begin{scope}[shift={([xshift=-5.9cm,yshift=2.05cm]current page.south east)}, x=0.068cm, y=0.072cm]
+    \fill[white, rounded corners=3pt] (-6,-6) rectangle (78,46);
+    \draw[gris!70, ->] (0,0) -- (73,0) node[below left, font=\tiny, text=gris]{$v$ (km/h)};
+    \draw[gris!70, ->] (0,0) -- (0,43) node[below right, font=\tiny, text=gris]{$D$ (m)};
+    \draw[gris, densely dashed] (0,15) -- (70,15) node[above left, font=\tiny, text=gris]{15 m};
+    \draw[acento, very thick, domain=0:62, samples=40] plot (\x, {\x/3.6+0.0059*\x*\x});
+    \draw[black, densely dotted] (32.1,0) -- (32.1,15);
+    \fill[acento] (32.1,15) circle (1.1);
+    \node[font=\tiny\bfseries, text=acento, anchor=north] at (32.1,-0.5) {32};
+    \node[font=\scriptsize, text=acento, anchor=west] at (9,33) {$D(v)=\frac{v}{3{,}6}+kv^2$};
+  \end{scope}
+\end{tikzpicture}
+\end{frame}
+
+% =====================================================================
+% BLOQUE 1 · Ponente 1 (≈2 min): punto de partida y situación
+% =====================================================================
+\begin{frame}{¿Usar una función o aprenderla modelizando?}
+  \ponente{\ponA}
+  \begin{columns}[T]
+    \column{0.46\textwidth}
+    \textbf{Usar} una función ya construida:\par\smallskip
+    \begin{block}{}
+      ``La distancia de frenado es $d=0{,}0059v^2$. Calcula $d$ para $v=50$''.
+    \end{block}
+    \smallskip
+    {\color{gris}El alumnado solo sustituye.}
+    \column{0.50\textwidth}
+    \textbf{Aprenderla} modelizando: la situación debe\ldots
+    \begin{itemize}\small
+      \item dar \textbf{sentido} a la función,
+      \item tener \textbf{covariación} que descubrir,
+      \item no dar el \textbf{modelo} hecho,
+      \item pedir \textbf{varias representaciones},
+      \item permitir \textbf{validar},
+      \item acabar en una \textbf{decisión} real.
+    \end{itemize}
+  \end{columns}
+  \vfill
+  {\small\color{gris}4.º ESO: elegir y justificar modelos, interpretar parámetros y reconocer
+  los límites del modelo.}
+\end{frame}
+
+\begin{frame}{La situación y la pregunta generadora}
+  \ponente{\ponA}
+  \begin{columns}[c]
+    \column{0.55\textwidth}
+    \begin{block}{Pregunta generadora}
+      Un niño sale corriendo entre dos coches aparcados a \textbf{15~m} de un coche.
+      ¿A qué velocidad máxima puede ir para detenerse a tiempo?
+      ¿Está justificado el límite de \textbf{30~km/h} en la calle del instituto?
+    \end{block}
+    \smallskip
+    \begin{itemize}\small
+      \item Se lanza con una foto de la calle y \textbf{sin datos}.
+      \item Cada estudiante \textbf{estima} antes de calcular.
+      \item Producto: \textbf{informe a la junta municipal} y presentación.
+    \end{itemize}
+    \column{0.42\textwidth}
+    \begin{tikzpicture}[scale=0.85]
+      \fill[gris!15] (0,0) rectangle (7,2.2);
+      \draw[white, line width=1.5pt, dashed] (0,1.1) -- (7,1.1);
+      \foreach \x in {0.2,1.6,3.0,4.4,5.8} \fill[gris!50, rounded corners=2pt] (\x,1.75) rectangle ++(1.1,0.4);
+      \fill[acento, rounded corners=3pt] (0.3,0.35) rectangle (1.6,0.85);
+      \node[font=\tiny, white] at (0.95,0.6) {coche};
+      \fill[azul] (5.15,1.45) circle (0.15);
+      \node[font=\tiny, above] at (5.15,2.2) {niño};
+      \draw[<->, thick] (1.6,0.15) -- node[below, font=\scriptsize]{15 m} (5.15,0.15);
+    \end{tikzpicture}
+    \par\medskip
+    {\small\color{gris}Hay que ir de la \textbf{distancia} a la \textbf{velocidad}, y la
+    relación no es proporcional: una regla de tres da 26~km/h; el modelo de referencia,
+    unos \textbf{32~km/h}.}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Encaje curricular (Decreto 65/2022)}
+  \ponente{\ponA}
+  \small
+  \begin{tabularx}{\textwidth}{@{}lY@{}}
+    \toprule
+    \textbf{Saber (Matemáticas B, 4.º ESO)} & \textbf{En la situación} \\
+    \midrule
+    D.2 Modelo matemático & Todo el ciclo: de la calle del instituto a $D(v)$ y vuelta. \\
+    D.3 Variable (tasas de cambio) & ¿Cuántos metros más por cada 10~km/h? \\
+    D.4 Igualdad y desigualdad & Resolver $D(v)=15$ y descartar la raíz negativa. \\
+    D.5 Relaciones y funciones & Lineal frente a cuadrática; dominio contextual. \\
+    E.1 Organización y análisis de datos & La recta ajusta ($r\approx0{,}99$)\ldots\ pero no sirve. \\
+    \bottomrule
+  \end{tabularx}
+  \medskip
+
+  Criterios de evaluación: 1.1, 1.2, 1.3, 2.1, 2.2, 3.1, 3.3, 6.1, 7.1, 7.2, 8.1 y 10.1.
+\end{frame}
+
+% =====================================================================
+% BLOQUE 2 · Ponente 2 (≈2 min): variables, covariación y ciclo
+% =====================================================================
+\begin{frame}{Variables y covariación}
+  \ponente{\ponB}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \small
+    \begin{tabular}{@{}ll@{}}
+      \toprule
+      $v$ & velocidad (km/h), \textbf{independiente} \\
+      $t_r$ & tiempo de reacción (s), parámetro \\
+      $a$ & deceleración (m/s$^2$), parámetro \\
+      $d_r$ & distancia de reacción: \textbf{lineal} \\
+      $d_f$ & distancia de frenado: \textbf{cuadrática} \\
+      $D$ & detención: $D=d_r+d_f$ \\
+      \bottomrule
+    \end{tabular}
+    \column{0.48\textwidth}
+    \textbf{Tres niveles de razonamiento}
+    \begin{enumerate}\small
+      \item \emph{Dirección}: a más velocidad, más distancia.
+      \item \emph{Cantidad}: la tasa de variación \textbf{no} es constante
+        (0,77~m por km/h de 50 a 80; 1,3~m de 100 a 120).
+      \item \emph{Multiplicativo}: de 50 a 100~km/h, $d_f$ pasa de 15 a 59~m:
+        se \textbf{cuadruplica} $\Rightarrow d_f=kv^2$.
+    \end{enumerate}
+  \end{columns}
+  \vfill
+  \begin{block}{}
+    \centering $D(v)=\dfrac{t_r}{3{,}6}\,v+k\,v^2$ \qquad
+    {\small (el alumnado llega a ella; no se le da)}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Ciclo de modelización}
+  \ponente{\ponB}
+  \centering
+  \begin{tikzpicture}[scale=0.92, transform shape,
+    caja/.style={draw=acento, thick, rounded corners=3pt, fill=acento!5, align=center,
+      text width=3.2cm, minimum height=1.3cm, font=\small},
+    flecha/.style={-{Stealth[length=2.5mm]}, thick, acento},
+    vuelta/.style={-{Stealth[length=2.5mm]}, thick, dashed, black!70},
+    etq/.style={font=\scriptsize\itshape, text=gris, align=center}]
+    \node[caja] (s) at (0,0) {\textbf{1. Situación real}\\ niño a 15~m};
+    \node[caja] (m) at (5.4,0) {\textbf{2. Modelo real}\\ supuestos: $t_r$, $a$, suelo seco};
+    \node[caja] (mm) at (10.8,0) {\textbf{3. Modelo matemático}\\ $D(v)=\frac{t_r}{3{,}6}v+kv^2$};
+    \node[caja] (r) at (10.8,-3.4) {\textbf{4. Resultado}\\ $D(v)=15 \Rightarrow v\approx 32$};
+    \node[caja] (i) at (5.4,-3.4) {\textbf{5. Interpretación}\\ ``a más de 32~km/h no frena''};
+    \node[caja] (v) at (0,-3.4) {\textbf{6. Validación}\\ lluvia, móvil, $t_r$ real};
+    \draw[flecha] (s) -- node[etq, above]{simplificar} (m);
+    \draw[flecha] (m) -- node[etq, above]{matematizar} (mm);
+    \draw[flecha] (mm) -- node[etq, right]{resolver} (r);
+    \draw[flecha] (r) -- node[etq, below]{interpretar} (i);
+    \draw[flecha] (i) -- node[etq, below]{validar} (v);
+    \draw[flecha] (v) -- node[etq, left]{comunicar} (s);
+    \draw[vuelta] (v.north east) -- node[etq, fill=white, inner sep=1pt]{revisar\\ $t_r=0{,}2$~s} (m.south west);
+    \draw[vuelta] (mm.south west) -- node[etq, fill=white, inner sep=1pt]{la recta\\ no sirve} (m.south east);
+  \end{tikzpicture}
+  \par\medskip
+  {\small No es un algoritmo lineal: el diseño \textbf{prevé volver atrás} (flechas discontinuas).}
+\end{frame}
+
+\begin{frame}{Medir un parámetro en clase: el tiempo de reacción}
+  \ponente{\ponB}
+  \begin{columns}[c]
+    \column{0.55\textwidth}
+    \begin{itemize}
+      \item Se deja caer una regla de 30~cm y el compañero la atrapa.
+      \item Caída libre: $s=\tfrac12 g t^2 \Rightarrow t=\sqrt{2s/9{,}8}$.
+      \item Tabla de calibración: 10~cm $\to$ 0,14~s; 20~cm $\to$ 0,20~s.
+      \item ¿Por qué la escala de la regla ``no es uniforme''?
+    \end{itemize}
+    \column{0.42\textwidth}
+    \begin{block}{Una trampa intencionada}
+      En clase sale $t_r\approx0{,}2$~s\ldots\ pero en la carretera nadie sabe cuándo
+      saldrá el niño (DGT: 0,75~s normal; de 0,5 a 1,5~s).\par\smallskip
+      $\Rightarrow$ \textbf{vuelta atrás} en el ciclo.
+    \end{block}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+% BLOQUE 3 · Ponente 3 (≈2,5 min): representaciones y anticipación
+% =====================================================================
+\begin{frame}{Representaciones que conversan}
+  \ponente{\ponC}
+  \begin{columns}[c]
+    \column{0.5\textwidth}
+    \begin{tikzpicture}
+    \begin{axis}[width=\linewidth, height=5.4cm, xmin=0, xmax=130, ymin=-40, ymax=95,
+      xlabel={$v$ (km/h)}, ylabel={$d_f$ (m)}, grid=major, grid style={gris!20},
+      legend pos=north west, legend style={font=\tiny}, tick label style={font=\tiny},
+      label style={font=\scriptsize}, title={\scriptsize ¿Recta o parábola?}]
+      \addplot[only marks, mark=*, mark size=1.5pt, black] coordinates {
+        (50,15) (80,38) (100,59) (120,85)};
+      \addlegendentry{datos DGT}
+      \addplot[azul, thick, domain=0:130] {0.9916*x-37.514};
+      \addlegendentry{lineal ($r\approx0{,}99$)}
+      \addplot[acento, thick, domain=0:130, samples=60] {0.0059*x^2};
+      \addlegendentry{cuadrático}
+      \draw[gris, densely dotted] (axis cs:0,0) -- (axis cs:130,0);
+    \end{axis}
+    \end{tikzpicture}
+    \par{\tiny\color{gris} Datos: DGT, \emph{Manual II. Cuestiones de seguridad vial}, p.~183
+    (Transport Research Laboratory, 2007).}
+    \column{0.48\textwidth}
+    \small
+    \begin{tabular}{@{}p{1.5cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+      \toprule
+      Tabla & ¿Qué regularidad ves? \\
+      Gráfica & ¿Dónde cambia más deprisa? \\
+      Fórmula & ¿Qué papel tiene cada parámetro? \\
+      Verbal & ¿Cómo se lo contarías a la junta? \\
+      Dinámica & ¿Y si llueve? (GeoGebra) \\
+      \bottomrule
+    \end{tabular}
+    \par\medskip
+    {\color{acento}\textbf{Clave:}} la recta tiene $r$ alto pero predice
+    \textbf{distancias negativas} a baja velocidad.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{El resultado y su sensibilidad}
+  \ponente{\ponC}
+  \begin{columns}[c]
+    \column{0.47\textwidth}
+    \begin{tikzpicture}
+    \begin{axis}[width=\linewidth, height=5.4cm, xmin=0, xmax=70, ymin=0, ymax=45,
+      xlabel={$v$ (km/h)}, ylabel={distancia (m)}, grid=major, grid style={gris!20},
+      legend pos=north west, legend style={font=\tiny}, tick label style={font=\tiny},
+      label style={font=\scriptsize}, title={\scriptsize Detención con $t_r=1$ s}]
+      \addplot[azul, thick, dashed, domain=0:70] {x/3.6};
+      \addlegendentry{reacción}
+      \addplot[verde, thick, dashed, domain=0:70, samples=50] {0.0059*x^2};
+      \addlegendentry{frenado}
+      \addplot[acento, very thick, domain=0:70, samples=50] {x/3.6+0.0059*x^2};
+      \addlegendentry{detención}
+      \addplot[black, thin, domain=0:70] {15};
+      \draw[black, densely dotted] (axis cs:32.1,0) -- (axis cs:32.1,15);
+      \node[font=\tiny, anchor=south west, fill=white, inner sep=1pt] at (axis cs:33,1) {$\approx 32$ km/h};
+    \end{axis}
+    \end{tikzpicture}
+    \column{0.5\textwidth}
+    \footnotesize
+    \begin{tabular}{@{}ccc@{}}
+      \toprule
+      $t_r$ (s) & Firme ($k$) & $v_{\max}$ para 15~m \\
+      \midrule
+      \multicolumn{3}{@{}l}{\emph{Reacción (tabla del manual)}} \\
+      0,75 (DGT) & seco (0,0059) & 35,8 km/h \\
+      1 & seco (0,0059) & 32,1 km/h \\
+      1,5 (móvil) & seco (0,0059) & 26,2 km/h \\
+      \midrule
+      \multicolumn{3}{@{}l}{\emph{Lluvia (infografía)}} \\
+      1 & seco (0,0040) & 35,7 km/h \\
+      1 & mojado (0,0079) & 29,4 km/h \\
+      1,5 (móvil) & mojado (0,0079) & 24,6 km/h \\
+      \bottomrule
+    \end{tabular}
+    \par\medskip\small
+    A 50~km/h, en el tiempo de reacción ya recorre \textbf{casi 14~m}:
+    llega al niño prácticamente \textbf{sin frenar}.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Anticipación didáctica}
+  \ponente{\ponC}
+  \small
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.2cm}Y@{}}
+    \toprule
+    \textbf{Error u obstáculo previsto} & \textbf{Intervención (pregunta, no respuesta)} \\
+    \midrule
+    Olvidan la distancia de reacción & ``¿Qué pasa entre que ve al niño y pisa el freno?'' \\
+    ``Un $r$ alto es un buen modelo'' & ``¿Cuánto frena un coche a 10~km/h según tu recta?'' \\
+    Mezcla de unidades (km/h y s) & ``¿Cuántos metros recorres en 1~s a 36~km/h?'' \\
+    Aceptan las dos raíces & Dominio matemático frente a dominio contextual. \\
+    Usan $t_r=0{,}2$~s del laboratorio & ``¿Sabías cuándo iba a caer la regla?'' \\
+    ``El modelo es exacto'' (32,1~km/h) & ``¿Qué precisión tiene sentido? ¿Qué margen dejarías?'' \\
+    \bottomrule
+  \end{tabularx}
+  \medskip
+
+  \textbf{Ayudas graduadas:} A1 pregunta $\to$ A2 sugerir representación $\to$
+  A3 comparar $d_f/v$ y $d_f/v^2$ $\to$ A4 ejemplo parcial.
+\end{frame}
+
+% =====================================================================
+% BLOQUE 4 · Ponente 4 (≈2,5 min): guía docente, evaluación y cierre
+% =====================================================================
+\begin{frame}{Guía docente: cuatro sesiones}
+  \ponente{\ponD}
+  \centering
+  \begin{tikzpicture}[
+    ses/.style={draw=acento, thick, rounded corners=3pt, fill=acento!5, align=left,
+      text width=2.9cm, minimum height=3.6cm, font=\scriptsize, anchor=north,
+      execute at begin node={\hyphenpenalty=10000}},
+    flecha/.style={-{Stealth[length=2mm]}, thick, acento}]
+    \node[ses] (a) at (0,0) {\textbf{\small 1. Comprender}\\[2pt] Foto y pregunta sin datos\\ Estimación individual\\ ¿Qué necesitamos saber?\\ Experimento de la regla};
+    \node[ses] (b) at (3.5,0) {\textbf{\small 2. Matematizar}\\[2pt] Tabla de frenado\\ Diferencias y TVM\\ Ajuste lineal: ¿pertinente?\\ $d_f=kv^2$};
+    \node[ses] (c) at (7,0) {\textbf{\small 3. Resolver}\\[2pt] Construir $D(v)$\\ Resolver $D(v)=15$\\ (gráfica y fórmula)\\ ¿Quién estimó mejor?};
+    \node[ses] (d) at (10.5,0) {\textbf{\small 4. Validar}\\[2pt] Deslizadores $t_r$ y $a$\\ Fuentes (DGT, OMS)\\ Informe final\\ Ticket de salida};
+    \draw[flecha] (a.east|-0,-1.55) -- (b.west|-0,-1.55);
+    \draw[flecha] (b.east|-0,-1.55) -- (c.west|-0,-1.55);
+    \draw[flecha] (c.east|-0,-1.55) -- (d.west|-0,-1.55);
+  \end{tikzpicture}
+  \par\medskip
+  \begin{itemize}\small
+    \item Grupos de 3--4 con roles rotatorios.
+    \item Puesta en común con producciones \textbf{seleccionadas y ordenadas}: de la recta a $d_f/v^2$.
+    \item Ampliación: velocidad de impacto (función definida a trozos).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Evaluación basada en procesos}
+  \ponente{\ponD}
+  \begin{columns}[T]
+    \column{0.56\textwidth}
+    \textbf{Rúbrica (niveles 1--4)}\par\smallskip
+    \footnotesize
+    \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.4cm}@{}}
+      \toprule
+      Comprensión & magnitudes, objetivo, condiciones \\
+      Matematización & supuestos y elección justificada del modelo \\
+      Trabajo matemático & construir y resolver $D(v)=15$ \\
+      Interpretación & resultados y parámetros en contexto \\
+      Validación & sensibilidad, límites, margen \\
+      \bottomrule
+    \end{tabular}
+    \column{0.40\textwidth}
+    \textbf{Evidencias}
+    \begin{itemize}\small
+      \item Diario de modelización (30\,\%)
+      \item Informe y presentación (40\,\%)
+      \item Trabajo en equipo (10\,\%)
+      \item Reflexión y ticket (20\,\%)
+    \end{itemize}
+    \begin{block}{Ticket de salida}\footnotesize
+      ``Si a 50 frena en 15~m, a 100 frenará en 30~m''. ¿Qué le dirías?
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Límites del diseño}
+  \ponente{\ponD}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \textbf{Supuestos del modelo}
+    \begin{itemize}\small
+      \item Conductor atento y coche en buen estado.
+      \item Suelo seco y calle recta.
+      \item El niño aparece y se queda quieto.
+      \item $t_r$ y $k$ salen de la DGT, pero \textbf{varían} con el conductor y el coche:
+        el modelo es tan bueno como sus supuestos.
+    \end{itemize}
+    \column{0.48\textwidth}
+    \textbf{Pendiente de revisión}
+    \begin{itemize}\small
+      \item Añadir datos medidos por el alumnado (frenada de una bicicleta en vídeo).
+      \item ¿Bastan cuatro sesiones?
+      \item Sensibilidad del tema: conocer al grupo.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[plain]
+  \centering\vfill
+  {\Large\bfseries\color{acento} Para que una situación enseñe funciones\\ y no solo las use\ldots}
+  \par\bigskip
+  {\large construir la función tiene que servir para \textbf{generalizar},\\
+  \textbf{interpretar} y \textbf{justificar} una decisión que importa al alumnado.}
+  \par\vfill
+  {\color{gris}¿Preguntas?}
+  \vfill
+\end{frame}
+
+\end{document}

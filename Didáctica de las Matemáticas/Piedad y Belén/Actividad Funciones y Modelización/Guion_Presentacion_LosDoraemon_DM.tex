@@ -1,0 +1,329 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Datos del documento ----------
+\newcommand{\titulo}{Guion de la presentación:\\ ¿A~30 o~a~50?}
+% Título corto para el encabezado de las páginas
+\newcommand{\tituloCorto}{Guion de la presentación}
+\newcommand{\asignatura}{Didáctica de las Matemáticas}
+\newcommand{\autor}{Grupo «Los Doraemon»: Javi, Laura, Héctor y Paloma}
+% Texto explicativo de la tarea (déjalo vacío para que no aparezca)
+\newcommand{\enunciado}{}
+\newcommand{\master}{MÁSTER UNIVERSITARIO EN FORMACIÓN DEL PROFESORADO-ESPECIALIDAD EN MATEMÁTICAS -- Universidad Rey Juan Carlos}
+
+% ---------- Paquetes ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{etoolbox}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Estilo ----------
+\definecolor{acento}{RGB}{176,0,32}   % rojo URJC
+\definecolor{gris}{RGB}{90,90,90}
+
+\titleformat{\section}{\Large\bfseries\color{acento}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{gris}}{\thesubsection.}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gris}\asignatura}
+\fancyhead[R]{\small\color{gris}\tituloCorto}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrule}{{\color{acento}\hrule height 0.6pt}}
+
+% Una diapositiva del guion: número, título y lo que se dice
+\newtcolorbox{diapo}[2]{enhanced, breakable, colback=white, colframe=acento!70,
+  boxrule=0.6pt, arc=2pt, left=8pt, right=8pt, top=4pt, bottom=4pt,
+  title={\textbf{Diapositiva #1}\ \ \textbullet\ \ #2}, fonttitle=\small,
+  colbacktitle=acento!8, coltitle=acento}
+% Indicación de escena (qué señalar, qué hacer), no se lee en voz alta
+\newcommand{\acot}[1]{{\small\itshape\color{gris}[#1]}}
+% Frase de paso al siguiente ponente
+\newcommand{\paso}[1]{\par\smallskip{\small\bfseries\color{acento}$\rightarrow$\ Paso:} #1}
+
+\begin{document}
+
+% ---------- Cabecera ----------
+\thispagestyle{empty}
+\begin{center}
+  {\small\color{gris}\MakeUppercase{\master}}\\[1.2em]
+  {\color{acento}\rule{\linewidth}{1.2pt}}\\[0.8em]
+  {\Huge\bfseries \titulo\par}\vspace{0.6em}
+  {\Large\color{gris} \asignatura}\\[0.6em]
+  {\color{acento}\rule{\linewidth}{1.2pt}}\\[1em]
+  {\large \autor}\\[0.3em]
+  {\small\color{gris}\today}
+\end{center}
+\vspace{1em}
+
+% =====================================================================
+\section*{Reparto y tiempos}
+% =====================================================================
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lcXc@{}}
+\toprule
+\textbf{Ponente} & \textbf{Diapositivas} & \textbf{Contenido} & \textbf{Tiempo} \\
+\midrule
+Javi & 1--4 & Presentación, idea de partida, situación y currículo & 2 min \\
+Laura & 5--7 & Variables, covariación, ciclo y tiempo de reacción & 2 min \\
+Héctor & 8--10 & Representaciones, resultado y anticipación & 2,5 min \\
+Paloma & 11--14 & Sesiones, evaluación, límites y cierre & 2,5 min \\
+\midrule
+ & & \textbf{Total} & \textbf{9 min} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Cómo usar este guion.} El texto de cada caja es orientativo: no hay que leerlo ni
+memorizarlo palabra por palabra, solo las ideas y los números clave (en negrita). Lo que va
+entre corchetes y en cursiva son indicaciones (qué señalar en la pantalla). Si vamos justos de
+tiempo, cada ponente tiene marcada una parte \emph{recortable}.
+
+\textbf{Números que todos debemos saber} (por si salen en las preguntas):
+\begin{itemize}[nosep]
+  \item Con 1~s de reacción y suelo seco, la velocidad máxima para frenar en 15~m es
+    \textbf{unos 32~km/h}. A 30~km/h el coche se para en \textbf{unos 14~m}; a 50~km/h
+    necesita \textbf{unos 29~m}.
+  \item A 50~km/h, solo en el tiempo de reacción ya recorre \textbf{casi 14~m}.
+  \item El ajuste lineal da $r\approx0{,}99$, pero predice distancias negativas por debajo de 38~km/h.
+  \item Una regla de tres daría 26~km/h: la relación no es proporcional.
+  \item Los datos son \textbf{oficiales}: tabla de la DGT (\emph{Manual~II. Cuestiones de
+    seguridad vial}, p.~183, con datos del Transport Research Laboratory): a 50~km/h, 15~m de
+    frenado; a 100~km/h, 59~m. Para validar, una infografía de la revista de la DGT con seco
+    y mojado (p.~698): en mojado el frenado es más o menos el doble ($k$ pasa de 0,0040 a
+    0,0079). El efecto de la lluvia se compara \textbf{dentro de la infografía}, no contra el
+    0,0059 del manual.
+  \item Tiempo de reacción según la DGT: 0,75~s se considera normal, y va de 0,5 a 1,5~s.
+  \item El límite de 30~km/h: Real Decreto 970/2020, en vigor desde el 11 de mayo de 2021.
+\end{itemize}
+
+% =====================================================================
+\section{Javi (diapositivas 1--4, 2 minutos)}
+% =====================================================================
+
+\begin{diapo}{1}{Portada}
+Buenos días. Somos el grupo Los Doraemon: Laura, Héctor, Paloma y yo, Javi. Nos ha tocado
+4.º de ESO, y la pregunta con la que hemos trabajado es la del título: \textbf{¿a 30 o a 50?}
+\acot{Señalar las dos señales.} Detrás de esa pregunta hay una función, y queremos enseñaros
+cómo el alumnado llega a construirla.
+\end{diapo}
+
+\begin{diapo}{2}{¿Usar una función o aprenderla modelizando?}
+Lo primero que nos preguntamos fue qué diferencia hay entre \textbf{usar} una función y
+\textbf{aprenderla} modelizando. \acot{Señalar la caja de la izquierda.} Si el enunciado ya
+trae la fórmula, el alumno solo sustituye un número. Para que la función se aprenda, la
+situación tiene que cumplir varias cosas: que la función \textbf{tenga sentido} para
+responder, que haya que descubrir cómo cambian las magnitudes, que el modelo no venga hecho,
+que se necesiten varias representaciones, que se pueda validar y que acabe en una
+\textbf{decisión real}. Y en 4.º, además, el alumnado tiene que elegir y justificar el modelo.
+\end{diapo}
+
+\begin{diapo}{3}{La situación y la pregunta generadora}
+La situación es esta: a la salida del instituto, \textbf{un niño sale corriendo entre dos
+coches aparcados a 15 metros} de un coche que se acerca. ¿A qué velocidad máxima puede ir el
+coche para frenar a tiempo? ¿Tiene sentido el límite de 30 en la calle del instituto?
+
+La lanzamos con una foto de la calle y \textbf{sin dar datos}, y cada alumno escribe primero
+su estimación. El producto final es un \textbf{informe para la junta municipal}.
+
+¿Qué aporta aquí la función? Que hay que ir de la distancia a la velocidad, y la
+relación \textbf{no es proporcional}: una regla de tres daría 26~km/h y nuestro modelo de referencia da
+unos \textbf{32}.
+\end{diapo}
+
+\begin{diapo}{4}{Encaje curricular}
+\acot{Recortable: si vamos justos, decir solo la primera y la última frase.}
+Todo esto encaja en Matemáticas B de 4.º, según el Decreto 65/2022. Trabajamos el
+\textbf{modelo matemático}, las tasas de cambio, las ecuaciones no lineales y, sobre todo,
+la comparación entre relaciones lineales y no lineales. Y hay un saber que nos encanta: el
+decreto pide valorar \textbf{si es pertinente hacer una regresión lineal}. Aquí la recta
+ajusta muy bien\ldots\ pero no sirve, y Héctor os contará por qué.
+\paso{Laura os explica ahora qué variables entran en juego.}
+\end{diapo}
+
+% =====================================================================
+\section{Laura (diapositivas 5--7, 2 minutos)}
+% =====================================================================
+
+\begin{diapo}{5}{Variables y covariación}
+Gracias, Javi. La variable independiente es la \textbf{velocidad}. La distancia que necesita
+el coche para pararse tiene dos partes. \acot{Señalar la tabla.} Primero, la
+\textbf{distancia de reacción}: lo que recorre el coche desde que el conductor ve al niño
+hasta que pisa el freno; es \textbf{lineal}. Después, la \textbf{distancia de frenado}, que
+es \textbf{cuadrática}.
+
+Pero esto no se lo damos al alumnado: queremos que lo descubra en tres niveles. Primero, ``a
+más velocidad, más distancia'', que todos saben. Segundo, que la tasa de variación
+\textbf{no es constante}: con los datos de la DGT, de 50 a 80~km/h cada km/h añade unos
+0,8 metros, y de 100 a 120, unos 1,3. Y tercero, que si \textbf{duplicas la velocidad, la
+distancia de frenado se cuadruplica}: de 50 a 100~km/h pasa de 15 a 59 metros.
+De ahí sale la fórmula de abajo, a la que llegan ellos.
+\end{diapo}
+
+\begin{diapo}{6}{Ciclo de modelización}
+El trabajo sigue el ciclo de modelización. \acot{Recorrer las cajas con el dedo o el
+puntero.} De la situación real pasamos a un modelo con supuestos (tiempo de reacción, suelo
+seco); lo matematizamos, resolvemos que $D(v)=15$ da unos 32~km/h, lo interpretamos y lo
+validamos.
+
+Lo importante son las \textbf{flechas discontinuas}: el ciclo no es lineal. Hemos previsto
+dos vueltas atrás: cuando ven que la recta no sirve y cuando revisan el tiempo de reacción.
+\end{diapo}
+
+\begin{diapo}{7}{Medir un parámetro en clase: el tiempo de reacción}
+Esta segunda vuelta atrás sale de un experimento. Un compañero suelta una regla y el otro la
+atrapa; por lo que cae la regla se calcula el tiempo de reacción. \acot{Recortable: la
+pregunta de la escala no uniforme.} Además, la escala de la regla no es uniforme, porque es
+otra relación no lineal.
+
+Y aquí está la \textbf{trampa intencionada}: en clase sale unos \textbf{0,2 segundos}. Pero
+en la calle el conductor no sabe cuándo va a salir el niño, y la DGT considera normal
+\textbf{0,75 segundos}, con un rango de \textbf{0,5 a 1,5}. Si usan su dato de clase, les sale un
+límite de unos \textbf{46~km/h} en vez de 32: muy optimista. Eso les obliga a volver atrás.
+\paso{Héctor os enseña ahora qué sale cuando lo representamos.}
+\end{diapo}
+
+% =====================================================================
+\section{Héctor (diapositivas 8--10, 2,5 minutos)}
+% =====================================================================
+
+\begin{diapo}{8}{Representaciones que conversan}
+Gracias, Laura. Cada representación aparece porque responde a una pregunta distinta.
+\acot{Recorrer las filas del cuadro de la derecha.} La \textbf{tabla} de datos, a
+``¿qué regularidad ves?''; la \textbf{gráfica}, a ``¿dónde cambia más deprisa?''; la
+\textbf{fórmula}, a ``¿qué papel tiene cada parámetro?''; la explicación \textbf{verbal}, a
+``¿cómo se lo contarías a la junta municipal?'', que es el informe final; y la
+\textbf{dinámica}, con GeoGebra, a ``¿y si llueve?''.
+
+\acot{Señalar la gráfica.} Esta es la clave del bloque. Los puntos son datos oficiales de la
+DGT. Si los alumnos los meten en la hoja de cálculo y piden una recta, les sale un
+\textbf{coeficiente de correlación de 0,99}, y se quedan tan contentos. Pero esa recta dice
+que a 30~km/h el coche frena en una \textbf{distancia negativa}, justo en las velocidades
+que nos interesan. Ahí entra lo que decía Javi: no basta con que ajuste; hay que
+valorar si el modelo tiene sentido. La parábola, en rojo, es la que encaja.
+\end{diapo}
+
+\begin{diapo}{9}{El resultado y su sensibilidad}
+Sumando reacción y frenado sale la curva roja. \acot{Señalar el corte con la línea de 15~m.}
+Donde corta la línea de 15 metros está lo que da el modelo de referencia: \textbf{unos
+32~km/h}. No es una garantía de seguridad: depende de los supuestos, como veremos en la tabla. A 50, en el
+tiempo de reacción el coche ya recorre casi 14 metros: \textbf{llega al niño prácticamente
+sin haber frenado}.
+
+\acot{Señalar la tabla.} Y la validación: con el tiempo de reacción ``normal'' de la DGT,
+0,75 segundos, saldrían unos 36; si el conductor va mirando el móvil, unos 26.
+\acot{Señalar el segundo bloque.} Para la lluvia usamos la infografía, que da seco y mojado
+con los mismos supuestos: de unos 36 en seco se baja a unos 29 en mojado, y con móvil y
+lluvia, a menos de 25. No mezclamos el seco de una fuente con el mojado de la otra. O sea, el
+límite de 30 está justificado, e incluso se queda corto en algunos casos.
+\end{diapo}
+
+\begin{diapo}{10}{Anticipación didáctica}
+Antes de llevarlo al aula, hemos anticipado los errores más probables y qué pregunta haría
+el profesor, \textbf{sin dar la respuesta}. \acot{Elegir dos o tres filas, no todas.} El más
+probable es \textbf{olvidar la distancia de reacción}: le preguntamos qué pasa entre que ve
+al niño y pisa el freno. Otro es creer que un $r$ alto es un buen modelo. Y otro, quedarse
+con su tiempo de reacción de laboratorio.
+
+\acot{Recortable.} Si un grupo se bloquea, hay ayudas graduadas, de menos a más: una
+pregunta, sugerir una representación, comparar dos cocientes y, como último recurso, un
+ejemplo resuelto.
+\paso{Paloma os cuenta cómo lo llevaríamos al aula y cómo lo evaluamos.}
+\end{diapo}
+
+% =====================================================================
+\section{Paloma (diapositivas 11--14, 2,5 minutos)}
+% =====================================================================
+
+\begin{diapo}{11}{Guía docente: cuatro sesiones}
+Gracias, Héctor. Lo organizamos en \textbf{cuatro sesiones}. \acot{Recorrer las cajas.}
+En la primera, \textbf{comprender}: foto, estimación y experimento de la regla. En la
+segunda, \textbf{matematizar}: la tabla, las diferencias y el debate de la recta. En la
+tercera, \textbf{resolver}: construyen la función y resuelven la ecuación. Y en la cuarta,
+\textbf{validar}: cambian los parámetros, contrastan con fuentes y redactan el informe.
+
+Trabajan en grupos de 3 o 4 con roles, y en las puestas en común el profesor elige qué
+grupos salen y en qué orden: primero el que usó la recta y al final el que llegó a la
+parábola.
+\end{diapo}
+
+\begin{diapo}{12}{Evaluación basada en procesos}
+Evaluamos el \textbf{proceso}, no solo la respuesta final. La rúbrica tiene cinco
+dimensiones, que son las fases del ciclo: comprensión, matematización, trabajo matemático,
+interpretación y validación, cada una con cuatro niveles.
+
+Las evidencias son el \textbf{diario de modelización} del grupo, el informe y la
+presentación, el trabajo en equipo y una reflexión individual. \acot{Señalar el ticket.}
+Y acabamos con un ticket de salida: ``Si a 50 frena en 15 metros, a 100 frenará en 30.
+¿Qué le dirías?''.
+\end{diapo}
+
+\begin{diapo}{13}{Límites del diseño}
+\acot{Recortable: quedarse con una idea de cada columna.}
+Como cualquier modelo, el nuestro tiene límites. \acot{Señalar la columna de la izquierda.}
+Supone un conductor atento, un coche en buen estado, suelo seco y un niño que se queda
+quieto. El tiempo de reacción y la frenada salen de la DGT, pero \textbf{varían} con cada
+conductor y cada coche. El modelo es tan bueno como sus supuestos, y que el alumnado lo
+discuta forma parte de la validación.
+
+\acot{Señalar la columna de la derecha.} Y es una primera versión: se podrían añadir datos
+medidos por el propio alumnado, como la frenada de una bicicleta grabada en vídeo; habría que
+comprobar si bastan cuatro sesiones y tener cuidado con el tema, por si algún alumno ha
+vivido un accidente.
+\end{diapo}
+
+\begin{diapo}{14}{Cierre}
+Y volvemos a la pregunta del principio. Para que una situación enseñe funciones, y no solo
+las use, \textbf{construir la función tiene que servir para generalizar, interpretar y justificar
+una decisión que importe al alumnado}. Se podría tantear o simular, pero sin la función no se
+puede explicar el porqué. Muchas gracias. ¿Tenéis alguna pregunta?
+\end{diapo}
+
+% =====================================================================
+\section*{Preguntas que nos pueden hacer}
+% =====================================================================
+
+\begin{description}[leftmargin=0pt, itemsep=4pt]
+  \item[¿De dónde salen los datos de frenado?] Son oficiales: una tabla del \emph{Manual~II.
+    Cuestiones de seguridad vial} de la DGT (p.~183), con datos del Transport Research
+    Laboratory, y una infografía de la revista de la DGT para seco y mojado (p.~698).
+    \emph{(Responde Héctor.)}
+  \item[¿Por qué las dos tablas de la DGT no coinciden?] Parten de coches y supuestos
+    distintos (por ejemplo, 0,75 o 1~s de reacción). Para el alumnado es una ocasión de
+    validar: ningún dato es ``la verdad'', depende de los supuestos. \emph{(Héctor.)}
+  \item[¿No es más física que matemáticas?] El alumnado no necesita saber la fórmula física:
+    llega a $d_f=kv^2$ desde la tabla, con las diferencias y viendo que al duplicar la
+    velocidad la distancia se cuadruplica. Y conecta con Física y Química de 4.º. \emph{(Laura.)}
+  \item[¿Y si el alumnado está en Matemáticas A?] Funciona igual: las funciones lineales,
+    cuadráticas y a trozos también están en Matemáticas A. Solo cambiaríamos la regresión
+    por el razonamiento con las diferencias. \emph{(Javi.)}
+  \item[¿Caben cuatro sesiones?] Justas si no dominan la hoja de cálculo; lo tenemos como
+    punto pendiente de revisión. \emph{(Paloma.)}
+  \item[¿De dónde sale lo de los 30~km/h?] Del Real Decreto 970/2020, que cambió el
+    artículo 50 del Reglamento General de Circulación: desde el 11 de mayo de 2021, el límite
+    genérico en las vías urbanas de un carril por sentido es de 30~km/h. \emph{(Javi.)}
+\end{description}
+
+% ---------- Declaración de uso de IA ----------
+\section*{Declaración de uso de inteligencia artificial}
+Para la elaboración de este guion se ha utilizado una herramienta de inteligencia artificial
+generativa (Claude, de Anthropic) como apoyo para redactar el texto a partir de la
+presentación y generar el código \LaTeX{}.
+
+El grupo ha revisado y validado todo el contenido y asume la plena responsabilidad sobre el
+documento.
+
+\end{document}
