@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Datos del documento ----------
+\newcommand{\titulo}{Examen}
+% Título corto para el encabezado de las páginas
+\newcommand{\tituloCorto}{Examen -- Opción 2}
+\newcommand{\asignatura}{Innovación Educativa}
+\newcommand{\autor}{Javier Gómez López}
+% Texto explicativo de la tarea (déjalo vacío para que no aparezca)
+\newcommand{\enunciado}{%
+\textbf{Opción elegida: opción 2.}\par\medskip
+Revisad esta definición hecha con IA (y deliberadamente imperfecta): ¿qué
+afirmaciones matizaríais y qué elementos importantes añadiríais?\par\medskip
+\emph{«La innovación educativa consiste en introducir algo nuevo en el aula,
+normalmente mediante tecnología o una metodología diferente, para mejorar lo
+que ya se hacía. Si la propuesta funciona desde la primera aplicación y puede
+usarse con todo el alumnado y cualquier contexto, podemos considerarla
+innovadora; cuanto más se mantenga en el tiempo y más recursos incorpore, más
+innovadora será.»}%
+}
+\newcommand{\master}{MÁSTER UNIVERSITARIO EN FORMACIÓN DEL PROFESORADO-ESPECIALIDAD EN MATEMÁTICAS -- Universidad Rey Juan Carlos}
+
+% ---------- Paquetes ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{etoolbox}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Estilo ----------
+\definecolor{acento}{RGB}{176,0,32}   % rojo URJC
+\definecolor{gris}{RGB}{90,90,90}
+
+\titleformat{\section}{\Large\bfseries\color{acento}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{gris}}{\thesubsection.}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gris}\asignatura}
+\fancyhead[R]{\small\color{gris}\tituloCorto}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrule}{{\color{acento}\hrule height 0.6pt}}
+
+\begin{document}
+
+% ---------- Cabecera ----------
+\thispagestyle{empty}
+\begin{center}
+  {\small\color{gris}\MakeUppercase{\master}}\\[1.2em]
+  {\color{acento}\rule{\linewidth}{1.2pt}}\\[0.8em]
+  {\Huge\bfseries \titulo\par}\vspace{0.6em}
+  {\Large\color{gris} \asignatura}\\[0.6em]
+  {\color{acento}\rule{\linewidth}{1.2pt}}\\[1em]
+  {\large \autor}\\[0.3em]
+  {\small\color{gris}14 de diciembre de 2026}
+\end{center}
+\vspace{1.5em}
+
+% ---------- Enunciado ----------
+\ifdefempty{\enunciado}{}{%
+  \begin{tcolorbox}[enhanced, breakable, colback=acento!4, colframe=acento,
+      boxrule=0pt, leftrule=3pt, arc=0pt, title=Enunciado de la tarea,
+      coltitle=acento, colbacktitle=acento!4, fonttitle=\bfseries]
+    \enunciado
+  \end{tcolorbox}
+  \vspace{1em}
+}
+
+% ---------- Contenido ----------
+En general, toda la definición (como cualquier otra de innovación educativa)
+se puede matizar. Vayamos por partes.
+
+\begin{enumerate}[leftmargin=*]
+  \item Innovar no tiene por qué ser siempre introducir cosas nuevas. Puede
+    ser volver a cosas anteriores, o mantener las que estaban si, tras
+    revisarlas, siguen funcionando. Es decir, innovar no es cambiar por
+    cambiar, sino no dejar de adaptarse.
+  \item El uso de tecnologías o metodologías diferentes \textbf{pueden} ser
+    elementos de innovación, pero no son \textbf{todos} los posibles
+    elementos de innovación: innovar puede ser simplemente cambiar el orden
+    del temario porque consideres que se entiende mejor de esa manera.
+  \item Para innovar no tenemos por qué llegar a todos los alumnos ni
+    hacerlo a la primera: es un objetivo deseable, pero no necesario. Puede
+    que tenga un impacto reducido y temporal y aun así sea innovar. Por
+    ejemplo, explicar un sistema de ecuaciones usando rectas para verlo
+    puede servirle solo a algunos alumnos y no tiene por qué funcionar
+    siempre; lo importante es observar a quién le sirve y ajustar.
+  \item Por último, \textbf{más} no es \textbf{mejor}. No existe una
+    correlación directa entre más recursos nuevos y mejores resultados de
+    aprendizaje; lo que importa es que el recurso encaje con lo que se
+    quiere enseñar.
+\end{enumerate}
+
+En definitiva, yo reescribiría la definición de manera mucho más sencilla
+(tras haber realizado el curso):
+
+\begin{tcolorbox}[enhanced, colback=acento!4, colframe=acento, boxrule=0pt,
+    leftrule=3pt, arc=0pt]
+  La innovación educativa es la capacidad de adaptarse a las necesidades
+  educativas de un grupo de aprendizaje de manera dinámica, revisitando
+  tanto técnicas ya usadas como técnicas aún no utilizadas, con el objetivo
+  de mejorar su aprendizaje. Estas técnicas
+  pueden basarse en recursos tanto tecnológicos como manipulativos o
+  pedagógicos.
+\end{tcolorbox}
+
+% ---------- Declaración de uso de IA ----------
+\section*{Declaración de uso de inteligencia artificial}
+Para la elaboración de este documento se ha utilizado una herramienta de
+inteligencia artificial generativa (Claude, de Anthropic) como apoyo para
+generar el código \LaTeX{}, dar formato al documento y sugerir pequeños
+retoques de redacción. Las ideas son del alumno.
+
+El alumno ha revisado y validado todo el contenido y asume la plena
+responsabilidad sobre el documento.
+
+\end{document}
